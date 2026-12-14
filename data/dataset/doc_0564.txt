@@ -1,0 +1,35 @@
+INVOICE
+Horizon Printing House
+VAT Registration No: 555103445
+
+Invoice No: FIN-357/2025
+Invoice Date: 21/10/2025
+Due Date: 7 November 2025
+
+BILL TO:
+Faculty of Law
+Al-Rashid University
+Dammam
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Projector Unit                      10     $1,621       $16,210
+Projector Unit                      17     $3,421       $58,157
+Printer Cartridges                  9      $4,946       $44,514
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $118,881.00
+                                              VAT (15%): $17,832.15
+                                              TOTAL:     $136,713.15
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 40 days
+Bank: Riyad Bank
+Account No: 8241227515
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-357/2025 in all payment correspondence.
+
+Authorized by: Lina Al-Harbi
+Date: 21/10/2025

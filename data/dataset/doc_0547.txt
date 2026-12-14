@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-910/2023
+Date: 2024-09-23
+Department: Department of Economics
+Vendor: Gulf Stationery Traders
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Lab Chemicals                  6      $3,141       $18,846
+Software License               9      $1,293       $11,637
+Office Furniture               6      $3,434       $20,604
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $51,087
+
+Payment Terms: Net 30 days
+Authorized Budget: 2024 Departmental Fund
+Fund Source: Research Grant
+
+This purchase order is valid for 67 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-910/2023.
+
+Prepared by: Khalid Al-Dosari
+Approved by: Hana Al-Qahtani
+Finance Department, Al-Rashid University
+Date: 2024-09-23

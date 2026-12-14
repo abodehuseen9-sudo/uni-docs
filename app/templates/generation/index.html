@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Document Generation Wizard — UniDocs{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Dashboard</a></span>
+<span class="breadcrumb-item active" data-en="Document Generation" data-ar="توليد الوثائق">Document Generation</span>
+{% endblock %}
+
+{% block content %}
+<div class="generation-container">
+  <!-- Header -->
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="page-title" data-en="Document Generation Wizard" data-ar="معالج توليد الوثائق الإدارية">Document Generation Wizard</h2>
+      <p class="page-subtitle text-muted" data-en="Select an administrative template to draft, preview live on an A4 sheet, and export to certified PDF or Word." data-ar="اختر قالباً إدارياً لصياغة الوثيقة، المعاينة الحية على ورقة A4، وتصديرها بصيغة PDF أو Word.">
+        Select an administrative template to draft, preview live on an A4 sheet, and export to certified PDF or Word.
+      </p>
+    </div>
+    <div>
+      <a href="{{ url_for('generation.list_documents') }}" class="btn btn-secondary">
+        <i class="bi bi-collection-fill me-1"></i>
+        <span data-en="View All Generated Documents" data-ar="عرض جميع الوثائق المولدة">View All Generated Documents</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Wizard Step Indicator Banner -->
+  <div class="card p-3 mb-4 bg-brand-light border-0">
+    <div class="d-flex align-items-center gap-3">
+      <div class="kpi-icon-badge bg-primary text-white">
+        <i class="bi bi-1-circle-fill fs-5"></i>
+      </div>
+      <div>
+        <div class="fw-bold text-primary" data-en="Step 1: Choose an Administrative Template" data-ar="الخطوة 1: اختيار القالب الإداري">Step 1: Choose an Administrative Template</div>
+        <small class="text-muted" data-en="Click any template below to launch the multi-step interactive drafting wizard." data-ar="انقر على أي من القوالب أدناه لبدء معالج الصياغة التفاعلي.">
+          Click any template below to launch the multi-step interactive drafting wizard.
+        </small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Template Cards Grid -->
+  <div class="row g-4 mb-5">
+    {% for key, cfg in templates.items() %}
+    <div class="col-md-4">
+      <div class="card h-100 p-4 template-card d-flex flex-column text-start">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div class="kpi-icon-badge bg-{{ cfg.color }}-light text-{{ cfg.color }}">
+            <i class="bi {{ cfg.icon }} fs-3"></i>
+          </div>
+          <span class="badge {{ cfg.badge_class }}">{{ cfg.badge }}</span>
+        </div>
+        <h4 class="card-title mb-2">{{ cfg.name }}</h4>
+        <div class="text-muted text-xs mb-2">{{ cfg.name_ar }}</div>
+        <p class="text-muted text-sm mb-4 flex-grow-1">
+          {{ cfg.desc }}
+        </p>
+        <div class="pt-3 border-top mt-auto">
+          <a href="{{ url_for('generation.wizard', template_type=key) }}" class="btn btn-primary w-100 justify-content-center">
+            <i class="bi bi-pencil-square me-1"></i>
+            <span data-en="Start Drafting" data-ar="بدء الصياغة">Start Drafting</span>
+            <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Recent Generated Documents Section -->
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-clock-history text-brand"></i>
+        <h5 class="card-title mb-0" data-en="Recent Generated Documents" data-ar="الوثائق المولدة حديثاً">Recent Generated Documents</h5>
+      </div>
+      <a href="{{ url_for('generation.list_documents') }}" class="text-xs text-brand fw-semibold text-decoration-none">
+        <span data-en="View Archive" data-ar="عرض الأرشيف">View Archive</span> &rarr;
+      </a>
+    </div>
+    <div class="table-responsive">
+      <table class="table custom-table mb-0">
+        <thead>
+          <tr>
+            <th data-en="Title" data-ar="عنوان الوثيقة">Title</th>
+            <th data-en="Template" data-ar="القالب">Template</th>
+            <th data-en="Author" data-ar="الكاتب">Author</th>
+            <th data-en="Status" data-ar="الحالة">Status</th>
+            <th data-en="Created" data-ar="تاريخ الإنشاء">Created</th>
+            <th class="text-end" data-en="Actions" data-ar="الإجراءات">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if recent %}
+            {% for doc in recent %}
+            <tr>
+              <td>
+                <div class="fw-semibold text-primary">
+                  <a href="{{ url_for('generation.preview', doc_id=doc.id) }}" class="text-decoration-none text-primary">
+                    {{ doc.title }}
+                  </a>
+                </div>
+              </td>
+              <td>
+                <span class="badge badge-secondary">
+                  {{ doc.template_type.replace('_', ' ')|title }}
+                </span>
+              </td>
+              <td>{{ doc.creator.username if doc.creator else 'System' }}</td>
+              <td>
+                {% if doc.status == 'Approved' %}
+                  <span class="status-badge status-approved" data-en="Approved" data-ar="معتمد">Approved</span>
+                {% else %}
+                  <span class="status-badge status-pending" data-en="Draft" data-ar="مسودة">Draft</span>
+                {% endif %}
+              </td>
+              <td class="text-xs text-muted">{{ doc.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td class="text-end">
+                <div class="d-inline-flex gap-1">
+                  <a href="{{ url_for('generation.preview', doc_id=doc.id) }}" class="btn btn-xs btn-outline-secondary" title="Preview A4">
+                    <i class="bi bi-eye"></i>
+                  </a>
+                  <a href="{{ url_for('generation.export_pdf', doc_id=doc.id) }}" class="btn btn-xs btn-outline-danger" title="Export PDF">
+                    <i class="bi bi-file-earmark-pdf"></i>
+                  </a>
+                  <a href="{{ url_for('generation.export_word', doc_id=doc.id) }}" class="btn btn-xs btn-outline-primary" title="Export Word">
+                    <i class="bi bi-file-earmark-word"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="6" class="text-center py-4 text-muted">
+                <i class="bi bi-journal-x fs-3 d-block mb-2 text-muted"></i>
+                <span data-en="No documents generated yet. Select a template above to create your first administrative document." data-ar="لم يتم توليد وثائق بعد. اختر قالباً بالأعلى لإنشاء أول وثيقة إدارية.">
+                  No documents generated yet. Select a template above to create your first administrative document.
+                </span>
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

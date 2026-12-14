@@ -1,0 +1,37 @@
+INVOICE
+Arabian Maintenance Services
+VAT Registration No: 127343118
+
+Invoice No: FIN-668/2023
+Invoice Date: 2023-08-21
+Due Date: 2025-07-21
+
+BILL TO:
+College of Information Technology
+Al-Rashid University
+Tabuk
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Printer Cartridges                  6      $4,854       $29,124
+Lab Equipment                       11     $188         $2,068
+Laptop Computers                    2      $2,724       $5,448
+Research Software License           12     $1,211       $14,532
+Projector Unit                      13     $4,556       $59,228
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $110,400.00
+                                              VAT (15%): $16,560.00
+                                              TOTAL:     $126,960.00
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 20 days
+Bank: Riyad Bank
+Account No: 4266457949
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-668/2023 in all payment correspondence.
+
+Authorized by: Layla Al-Khalidi
+Date: 2023-08-21

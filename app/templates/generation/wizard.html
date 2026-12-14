@@ -1,0 +1,435 @@
+{% extends "base.html" %}
+
+{% block title %}Draft {{ template_cfg.name }} — UniDocs{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Dashboard</a></span>
+<span class="breadcrumb-item"><a href="{{ url_for('generation.index') }}">Generation</a></span>
+<span class="breadcrumb-item active">{{ template_cfg.name }}</span>
+{% endblock %}
+
+{% block content %}
+<div class="wizard-container">
+  <!-- Header & Back Button -->
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <a href="{{ url_for('generation.index') }}" class="btn btn-xs btn-outline-secondary">
+          <i class="bi bi-arrow-left me-1"></i>
+          <span data-en="Back to Templates" data-ar="العودة للقوالب">Back to Templates</span>
+        </a>
+        <span class="badge {{ template_cfg.badge_class }}">{{ template_cfg.badge }}</span>
+      </div>
+      <h2 class="page-title mb-0">
+        <span data-en="Draft" data-ar="صياغة">Draft</span>: {{ template_cfg.name }}
+      </h2>
+      <small class="text-muted">{{ template_cfg.name_ar }} &bull; {{ template_cfg.desc }}</small>
+    </div>
+  </div>
+
+  <!-- Wizard Step Indicator -->
+  <div class="card p-3 mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 text-sm">
+      <div class="d-flex align-items-center gap-2 text-success">
+        <i class="bi bi-check-circle-fill"></i>
+        <span class="fw-semibold" data-en="1. Template Selected" data-ar="1. تم اختيار القالب">1. Template Selected ({{ template_cfg.name }})</span>
+      </div>
+      <div class="d-flex align-items-center gap-2 text-primary fw-bold">
+        <span class="badge bg-primary text-white rounded-pill px-2">2</span>
+        <span data-en="2. Fill Details & Live Preview" data-ar="2. إدخال البيانات والمعاينة الحية">2. Fill Details &amp; Live Preview</span>
+      </div>
+      <div class="d-flex align-items-center gap-2 text-muted">
+        <span class="badge bg-secondary text-white rounded-pill px-2">3</span>
+        <span data-en="3. Approve & Export" data-ar="3. الاعتماد والتصدير">3. Approve &amp; Export</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Wizard Grid: Left Form | Right Live A4 Preview -->
+  <div class="row g-4">
+    <!-- FORM PANEL -->
+    <div class="col-xl-6">
+      <div class="card p-4">
+        <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+          <h5 class="card-title mb-0" data-en="Document Parameters" data-ar="بيانات الوثيقة">Document Parameters</h5>
+          <span class="text-xs text-muted" data-en="Changes reflect live in preview &rarr;" data-ar="التغييرات تنعكس مباشرة في المعاينة &larr;">
+            Changes reflect live in preview &rarr;
+          </span>
+        </div>
+
+        <form method="POST" action="{{ url_for('generation.wizard', template_type=template_key) }}" id="wizardForm" novalidate>
+          {{ form.hidden_tag() }}
+          <input type="hidden" name="action_intent" id="action_intent" value="save" />
+
+          {% if template_key == 'official_letter' %}
+            <!-- OFFICIAL LETTER FIELDS -->
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" data-en="Document Title *" data-ar="عنوان الوثيقة *">Document Title *</label>
+                {{ form.title(class="form-control live-bind" + (" is-invalid" if form.title.errors else ""), data_preview="p_title", placeholder="e.g. Directive Regarding Academic Schedule Adjustment") }}
+                {% for err in form.title.errors %}<div class="invalid-feedback">{{ err }}</div>{% endfor %}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Reference Number" data-ar="رقم القيد / المرجع">Reference Number</label>
+                {{ form.reference_number(class="form-control live-bind", data_preview="p_ref", placeholder="e.g. UNI-ADM-2026-0842") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Date of Issuance" data-ar="تاريخ الإصدار">Date of Issuance</label>
+                {{ form.date(class="form-control live-bind", data_preview="p_date") }}
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" data-en="Originating Department" data-ar="الجهة المصدرة">Originating Department</label>
+                {{ form.from_dept(class="form-select live-bind", data_preview="p_from_dept") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Recipient Name *" data-ar="اسم المستقبل *">Recipient Name *</label>
+                {{ form.recipient_name(class="form-control live-bind", data_preview="p_recip_name", placeholder="e.g. Prof. Ahmed Al-Mansoor") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Recipient Title" data-ar="المنصب">Recipient Title</label>
+                {{ form.recipient_title(class="form-control live-bind", data_preview="p_recip_title", placeholder="e.g. Dean of Sciences") }}
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" data-en="Recipient Department" data-ar="قسم المستقبل">Recipient Department</label>
+                {{ form.recipient_dept(class="form-control live-bind", data_preview="p_recip_dept", placeholder="e.g. Faculty of Natural Sciences") }}
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" data-en="Letter Subject *" data-ar="موضوع الخطاب *">Letter Subject *</label>
+                {{ form.subject(class="form-control live-bind", data_preview="p_subject", placeholder="e.g. Implementation of New Grading Regulations") }}
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" data-en="Letter Body *" data-ar="نص الخطاب *">Letter Body *</label>
+                {{ form.body(class="form-control live-bind", data_preview="p_body", rows="6", placeholder="Draft your detailed correspondence here...") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Signer Full Name *" data-ar="اسم الموقع *">Signer Full Name *</label>
+                {{ form.from_name(class="form-control live-bind", data_preview="p_from_name") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Signer Title *" data-ar="المسمى الوظيفي *">Signer Title *</label>
+                {{ form.from_title(class="form-control live-bind", data_preview="p_from_title", placeholder="e.g. Head of Computer Engineering") }}
+              </div>
+            </div>
+
+          {% elif template_key == 'admin_request' %}
+            <!-- ADMINISTRATIVE REQUEST FIELDS -->
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" data-en="Request Title *" data-ar="عنوان الطلب *">Request Title *</label>
+                {{ form.title(class="form-control live-bind", data_preview="p_title", placeholder="e.g. Requisition of Laboratory Workstations") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Applicant Full Name *" data-ar="اسم مقدم الطلب *">Applicant Full Name *</label>
+                {{ form.requester_name(class="form-control live-bind", data_preview="p_req_name") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Staff / Student ID *" data-ar="الرقم الوظيفي / الجامعي *">Staff / Student ID *</label>
+                {{ form.requester_id(class="form-control live-bind", data_preview="p_req_id", placeholder="e.g. EMP-2026-441") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Department *" data-ar="القسم *">Department *</label>
+                {{ form.requester_dept(class="form-select live-bind", data_preview="p_req_dept") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Request Classification *" data-ar="تصنيف الطلب *">Request Classification *</label>
+                {{ form.request_type(class="form-select live-bind", data_preview="p_req_type") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Date of Filing" data-ar="تاريخ التقديم">Date of Filing</label>
+                {{ form.date(class="form-control live-bind", data_preview="p_date") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Department Supervisor" data-ar="المشرف المعتمد">Department Supervisor</label>
+                {{ form.supervisor_name(class="form-control live-bind", data_preview="p_sup_name", placeholder="e.g. Department Chair") }}
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" data-en="Request Specifications & Justification *" data-ar="تفاصيل ومبررات الطلب *">Request Specifications &amp; Justification *</label>
+                {{ form.details(class="form-control live-bind", data_preview="p_details", rows="6", placeholder="Provide explicit details and budgetary or operational requirements...") }}
+              </div>
+            </div>
+
+          {% elif template_key == 'meeting_minutes' %}
+            <!-- MEETING MINUTES FIELDS -->
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" data-en="Record Title *" data-ar="عنوان المحضر *">Record Title *</label>
+                {{ form.title(class="form-control live-bind", data_preview="p_title", placeholder="e.g. Minutes of 4th Council Session 2026") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Meeting Title *" data-ar="اسم الاجتماع *">Meeting Title *</label>
+                {{ form.meeting_title(class="form-control live-bind", data_preview="p_m_title", placeholder="e.g. Department Academic Board Meeting") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Committee Name *" data-ar="اللجنة أو المجلس *">Committee Name *</label>
+                {{ form.committee_name(class="form-control live-bind", data_preview="p_comm_name", placeholder="e.g. Faculty Academic Standards Committee") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Meeting Date" data-ar="تاريخ الاجتماع">Meeting Date</label>
+                {{ form.meeting_date(class="form-control live-bind", data_preview="p_date") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Location / Hall" data-ar="المكان / القاعة">Location / Hall</label>
+                {{ form.location(class="form-control live-bind", data_preview="p_loc", placeholder="e.g. Conference Hall B") }}
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" data-en="Attendees List *" data-ar="سجل الحضور *">Attendees List *</label>
+                {{ form.attendees(class="form-control live-bind", data_preview="p_attendees", rows="3", placeholder="Dr. Sarah Jenkins (Chair), Dr. Tariq Nabil (Secretary), ...") }}
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" data-en="Agenda Items Discussed *" data-ar="بنود جدول الأعمال *">Agenda Items Discussed *</label>
+                {{ form.agenda_items(class="form-control live-bind", data_preview="p_agenda", rows="4", placeholder="1. Curriculum Updates\n2. Accreditation Review\n3. Final Exam Logistics") }}
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" data-en="Resolutions & Action Items *" data-ar="القرارات والتوصيات *">Resolutions &amp; Action Items *</label>
+                {{ form.decisions(class="form-control live-bind", data_preview="p_decisions", rows="4", placeholder="Resolution 1: Approved curriculum adjustments unanimously...") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Secretary Name *" data-ar="أمين السر *">Secretary Name *</label>
+                {{ form.secretary_name(class="form-control live-bind", data_preview="p_sec_name") }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" data-en="Chairman Name *" data-ar="رئيس الاجتماع *">Chairman Name *</label>
+                {{ form.chairman_name(class="form-control live-bind", data_preview="p_chair_name") }}
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" data-en="Next Meeting Date" data-ar="موعد الاجتماع القادم">Next Meeting Date</label>
+                {{ form.next_meeting_date(class="form-control live-bind", data_preview="p_next_date", placeholder="e.g. First Tuesday of next month") }}
+              </div>
+            </div>
+          {% endif %}
+
+          <div class="d-flex justify-content-between align-items-center gap-2 mt-4 pt-3 border-top">
+            <a href="{{ url_for('generation.index') }}" class="btn btn-secondary" data-en="Cancel" data-ar="إلغاء">Cancel</a>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-primary" onclick="submitWizard('save')">
+                <i class="bi bi-file-earmark-text me-1"></i>
+                <span data-en="Save Draft & Preview" data-ar="حفظ كمسودة ومعاينة">Save Draft &amp; Preview</span>
+              </button>
+              <button type="button" class="btn btn-primary" onclick="submitWizard('approve')">
+                <i class="bi bi-check-circle-fill me-1"></i>
+                <span data-en="Approve & Generate" data-ar="اعتماد وتوليد">Approve &amp; Generate</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- LIVE A4 PAPER PREVIEW PANEL -->
+    <div class="col-xl-6">
+      <div class="card p-3 bg-secondary-subtle">
+        <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-file-earmark-richtext-fill text-brand"></i>
+            <span class="fw-bold text-sm" data-en="Live Paper Preview (A4)" data-ar="معاينة حية للورقة (A4)">Live Paper Preview (A4)</span>
+          </div>
+          <span class="badge badge-primary" data-en="Auto-Synchronizing" data-ar="تحديث فوري">Auto-Synchronizing</span>
+        </div>
+
+        <!-- The A4 Sheet Simulator -->
+        <div class="a4-preview-wrapper" style="overflow-y: auto; max-height: 820px; padding: 12px; background: #94a3b8; border-radius: var(--radius-md);">
+          <div class="a4-sheet" style="background: #ffffff; color: #0f172a; min-height: 780px; padding: 40px; box-shadow: 0 8px 30px rgba(0,0,0,0.3); border-radius: 4px; font-size: 13px; line-height: 1.5; font-family: 'Inter', system-ui, sans-serif;">
+            <!-- Header -->
+            <div class="text-center pb-3 border-bottom border-primary border-2 mb-3">
+              <div style="font-size: 13px; font-weight: 700; color: #1e293b; letter-spacing: 0.05em;">UNIVERSITY OF ADMINISTRATIVE SCIENCES &amp; TECHNOLOGY</div>
+              <div style="font-size: 9.5px; color: #64748b;">Computer Engineering - Al-Nahrain University</div>
+              <div style="font-size: 9px; color: #64748b; font-family: 'IBM Plex Sans Arabic', sans-serif;">جامعة العلوم الإدارية والتقنية &bull; نظام المراسلات والوثائق الرسمية</div>
+            </div>
+
+            {% if template_key == 'official_letter' %}
+              <!-- Metadata Box -->
+              <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px 12px; border-radius: 4px; margin-bottom: 16px; font-size: 11px;">
+                <div class="row g-1">
+                  <div class="col-6"><strong>Reference:</strong> <span id="p_ref">{{ form.reference_number.data or 'UNI-ADM-2026-001' }}</span></div>
+                  <div class="col-6"><strong>Date:</strong> <span id="p_date">{{ form.date.data or 'Current Date' }}</span></div>
+                  <div class="col-6"><strong>Department:</strong> <span id="p_from_dept">{{ form.from_dept.data or 'Computer Engineering - Al-Nahrain University' }}</span></div>
+                  <div class="col-6"><strong>Classification:</strong> Official Correspondence</div>
+                </div>
+              </div>
+
+              <!-- Recipient -->
+              <div class="mb-3">
+                <div class="text-muted" style="font-size: 10px; font-weight: 700;">TO:</div>
+                <div style="font-size: 13px; font-weight: 700;" id="p_recip_name">{{ form.recipient_name.data or 'Recipient Name' }}</div>
+                <div style="color: #475569;" id="p_recip_title">{{ form.recipient_title.data or 'Department Head' }}</div>
+                <div style="color: #64748b;" id="p_recip_dept">{{ form.recipient_dept.data or 'Faculty Office' }}</div>
+              </div>
+
+              <!-- Subject -->
+              <div class="mb-3 pb-1 border-bottom" style="font-size: 13px; font-weight: 700; color: #312e81;">
+                SUBJECT: <span id="p_subject">{{ form.subject.data or 'Administrative Memo Subject' }}</span>
+              </div>
+
+              <!-- Body -->
+              <div id="p_body" style="white-space: pre-wrap; margin-bottom: 30px; min-height: 120px; color: #334155;">
+                {{ form.body.data or 'The body text of the administrative letter will render here in real-time as you compose it in the form editor.' }}
+              </div>
+
+              <!-- Signatures -->
+              <div class="row pt-4 border-top" style="font-size: 11px;">
+                <div class="col-6">
+                  <strong>Prepared &amp; Signed By:</strong><br/>
+                  <span id="p_from_name" style="font-weight: 600;">{{ form.from_name.data or 'Signer Name' }}</span><br/>
+                  <span id="p_from_title" style="color: #64748b;">{{ form.from_title.data or 'Signer Title' }}</span><br/>
+                  <div class="mt-3 text-muted">Signature: ______________________</div>
+                </div>
+                <div class="col-6">
+                  <strong>Official Endorsement:</strong><br/>
+                  <span>Office of the University President</span><br/>
+                  <span style="color: #64748b;">General Secretariat Certification</span><br/>
+                  <div class="mt-3 text-muted">Official Seal: ____________________</div>
+                </div>
+              </div>
+
+            {% elif template_key == 'admin_request' %}
+              <!-- Administrative Request Preview -->
+              <div class="mb-3">
+                <span class="badge bg-warning text-dark px-2 py-1 mb-1">Administrative Request Form</span>
+                <div style="font-size: 14px; font-weight: 700; color: #312e81;" id="p_title">{{ form.title.data or 'Request Title' }}</div>
+              </div>
+
+              <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; border-radius: 4px; margin-bottom: 16px; font-size: 11px;">
+                <div class="row g-2">
+                  <div class="col-6"><strong>Applicant:</strong> <span id="p_req_name">{{ form.requester_name.data or 'Staff Member' }}</span></div>
+                  <div class="col-6"><strong>ID Number:</strong> <span id="p_req_id">{{ form.requester_id.data or 'EMP-001' }}</span></div>
+                  <div class="col-6"><strong>Department:</strong> <span id="p_req_dept">{{ form.requester_dept.data or 'Computer Engineering - Al-Nahrain University' }}</span></div>
+                  <div class="col-6"><strong>Category:</strong> <span id="p_req_type" class="fw-bold">{{ form.request_type.data or 'General Request' }}</span></div>
+                  <div class="col-6"><strong>Filing Date:</strong> <span id="p_date">{{ form.date.data or 'Today' }}</span></div>
+                  <div class="col-6"><strong>Workflow:</strong> Direct Approval Route</div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div style="font-weight: 700; color: #4338ca; font-size: 12px; margin-bottom: 4px;">1. Detailed Specifications &amp; Justification:</div>
+                <div id="p_details" style="white-space: pre-wrap; color: #334155; min-height: 100px;">
+                  {{ form.details.data or 'Specifications and details of the administrative request will appear here as entered in the form.' }}
+                </div>
+              </div>
+
+              <div class="mt-4 p-3 border rounded bg-light" style="font-size: 11px;">
+                <div style="font-weight: 700; color: #4338ca; margin-bottom: 4px;">2. Supervisor Recommendation:</div>
+                <div class="mb-2">[  ] <strong>APPROVED</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [  ] <strong>REJECTED</strong></div>
+                <div><strong>Assigned Supervisor:</strong> <span id="p_sup_name">{{ form.supervisor_name.data or 'Department Supervisor' }}</span></div>
+                <div class="mt-3">Signature: __________________________ &nbsp;&nbsp;&nbsp;&nbsp; Date: _____________</div>
+              </div>
+
+            {% elif template_key == 'meeting_minutes' %}
+              <!-- Meeting Minutes Preview -->
+              <div class="mb-2">
+                <div style="font-size: 14px; font-weight: 700; color: #312e81;" id="p_title">{{ form.title.data or 'Meeting Minutes Record' }}</div>
+                <div style="color: #64748b; font-size: 12px;" id="p_comm_name">{{ form.committee_name.data or 'Committee Council' }}</div>
+              </div>
+
+              <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 4px; margin-bottom: 14px; font-size: 11px;">
+                <div class="row g-1">
+                  <div class="col-6"><strong>Date:</strong> <span id="p_date">{{ form.meeting_date.data or 'Current Date' }}</span></div>
+                  <div class="col-6"><strong>Location:</strong> <span id="p_loc">{{ form.location.data or 'Conference Room' }}</span></div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div style="font-weight: 700; color: #4338ca; font-size: 12px;">1. Attendance Record:</div>
+                <div id="p_attendees" style="white-space: pre-wrap; color: #334155; font-size: 12px;">
+                  {{ form.attendees.data or 'Members present will be listed here.' }}
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div style="font-weight: 700; color: #4338ca; font-size: 12px;">2. Agenda Items Discussed:</div>
+                <div id="p_agenda" style="white-space: pre-wrap; color: #334155; font-size: 12px;">
+                  {{ form.agenda_items.data or 'Agenda points discussed...' }}
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div style="font-weight: 700; color: #4338ca; font-size: 12px;">3. Key Resolutions:</div>
+                <div id="p_decisions" style="white-space: pre-wrap; color: #334155; font-size: 12px;">
+                  {{ form.decisions.data or 'Decisions ratified by the committee...' }}
+                </div>
+              </div>
+
+              <div class="row pt-3 border-top mt-4" style="font-size: 11px;">
+                <div class="col-6">
+                  <strong>Minutes Recorded By:</strong><br/>
+                  <span id="p_sec_name" style="font-weight: 600;">{{ form.secretary_name.data or 'Secretary Name' }}</span><br/>
+                  <span style="color: #64748b;">Committee Secretary</span><br/>
+                  <div class="mt-2 text-muted">Signature: _________________</div>
+                </div>
+                <div class="col-6">
+                  <strong>Ratified &amp; Approved By:</strong><br/>
+                  <span id="p_chair_name" style="font-weight: 600;">{{ form.chairman_name.data or 'Chairman Name' }}</span><br/>
+                  <span style="color: #64748b;">Committee Chairman</span><br/>
+                  <div class="mt-2 text-muted">Signature: _________________</div>
+                </div>
+              </div>
+            {% endif %}
+
+            <!-- Running footer on simulated sheet -->
+            <div class="text-center pt-3 border-top mt-5" style="font-size: 9px; color: #94a3b8;">
+              UniDocs Institutional Automation System &bull; Certified Official Document Simulator &bull; Page 1 of 1
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function submitWizard(intent) {
+    document.getElementById('action_intent').value = intent;
+    document.getElementById('wizardForm').submit();
+  }
+
+  // Live Preview Two-Way Binding
+  document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('.live-bind');
+    inputs.forEach(function(input) {
+      const targetId = input.getAttribute('data-preview');
+      if (!targetId) return;
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+
+      function updatePreview() {
+        const val = input.value;
+        if (input.tagName === 'SELECT') {
+          targetEl.textContent = input.options[input.selectedIndex]?.text || val;
+        } else {
+          targetEl.textContent = val || targetEl.getAttribute('data-placeholder') || '—';
+        }
+      }
+
+      input.addEventListener('input', updatePreview);
+      input.addEventListener('change', updatePreview);
+    });
+  });
+</script>
+{% endblock %}
+

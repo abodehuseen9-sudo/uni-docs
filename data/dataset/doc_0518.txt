@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-810/2023
+Date: 15/03/2024
+Department: Faculty of Law
+Vendor: Global Education Publishers
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Books & Journals               10     $1,720       $17,200
+Lab Chemicals                  7      $2,692       $18,844
+Books & Journals               4      $1,169       $4,676
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $40,720
+
+Payment Terms: Net 30 days
+Authorized Budget: 2025 Departmental Fund
+Fund Source: Development Fund
+
+This purchase order is valid for 50 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-810/2023.
+
+Prepared by: Fatima Al-Zahrani
+Approved by: Huda Al-Mutairi
+Finance Department, Al-Rashid University
+Date: 15/03/2024

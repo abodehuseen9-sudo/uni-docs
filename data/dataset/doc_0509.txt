@@ -1,0 +1,36 @@
+DEPARTMENTAL BUDGET REPORT
+Al-Rashid University
+Finance Department
+
+Report No: FIN-110/2025
+Department: College of Information Technology
+Fiscal Year: 2025
+Reporting Period: Q1 2025
+Date of Report: 9 August 2023
+
+BUDGET SUMMARY:
+──────────────────────────────────────────────────
+Allocated Budget:          $384,284.00
+Total Expenditures:        $69,968.00
+Remaining Balance:         $314,316.00
+Utilization Rate:          18.2%
+──────────────────────────────────────────────────
+
+EXPENDITURE BREAKDOWN:
+  Personnel Costs:         $38,482
+  Equipment & Supplies:    $13,993
+  Travel & Conferences:    $6,996
+  Research Activities:     $6,996
+  Miscellaneous:           $3,498
+──────────────────────────────────────────────────
+Total:                     $69,968
+
+NOTES:
+The College of Information Technology has maintained expenditures within the approved budget for this period. 
+Budget utilization is on track.
+All expenditures have been verified against original invoices and purchase orders.
+
+Prepared by: Wael Al-Qahtani
+Reviewed by: Omar Al-Mutairi
+Finance Department, Al-Rashid University
+Date: 9 August 2023

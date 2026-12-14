@@ -1,0 +1,37 @@
+INVOICE
+PrimeEquip Laboratory Supplies
+VAT Registration No: 793075924
+
+Invoice No: FIN-721/2023
+Invoice Date: 2025-10-13
+Due Date: 15 February 2025
+
+BILL TO:
+Department of Chemistry
+Al-Rashid University
+Riyadh
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Textbooks (bulk)                    7      $2,624       $18,368
+Projector Unit                      13     $2,295       $29,835
+Textbooks (bulk)                    10     $1,941       $19,410
+Laboratory Chemicals                20     $3,897       $77,940
+Office Chairs (set of 5)            19     $2,049       $38,931
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $184,484.00
+                                              VAT (15%): $27,672.60
+                                              TOTAL:     $212,156.60
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 27 days
+Bank: Riyad Bank
+Account No: 6839096412
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-721/2023 in all payment correspondence.
+
+Authorized by: Khalid Al-Dosari
+Date: 2025-10-13

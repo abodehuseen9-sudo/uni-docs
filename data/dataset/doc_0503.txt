@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-292/2024
+Date: 2024-03-08
+Department: Department of Mathematics
+Vendor: TechGear Solutions Ltd.
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Computer Equipment             6      $4,419       $26,514
+Software License               10     $4,457       $44,570
+Software License               7      $4,575       $32,025
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $103,109
+
+Payment Terms: Net 30 days
+Authorized Budget: 2023 Departmental Fund
+Fund Source: Research Grant
+
+This purchase order is valid for 48 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-292/2024.
+
+Prepared by: Yasmin Al-Khalidi
+Approved by: Maha Al-Subaie
+Finance Department, Al-Rashid University
+Date: 2024-03-08

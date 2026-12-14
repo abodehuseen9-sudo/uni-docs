@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+
+{% block title %}User Management & Access Control — UniDocs{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Dashboard</a></span>
+<span class="breadcrumb-item active" data-en="User Management" data-ar="إدارة المستخدمين">User Management</span>
+{% endblock %}
+
+{% block content %}
+<div class="user-management-container">
+  <!-- Header -->
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="page-title" data-en="User Management & Access Control" data-ar="إدارة المستخدمين وصلاحيات الوصول">User Management &amp; Access Control</h2>
+      <p class="page-subtitle text-muted" data-en="Review staff registration requests, manage roles, departmental assignments, and account activation." data-ar="مراجعة طلبات تسجيل الموظفين، إدارة الأدوار، تعيين الأقسام الإدارية، وتفعيل الحسابات.">
+        Review staff registration requests, manage roles, departmental assignments, and account activation.
+      </p>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div class="card p-3 text-center h-100">
+        <div class="text-xs text-muted text-uppercase fw-semibold" data-en="Total Users" data-ar="إجمالي المستخدمين">Total Users</div>
+        <div class="fs-2 fw-bold text-primary mt-1">{{ stats.total }}</div>
+        <small class="text-muted" data-en="Registered accounts" data-ar="الحسابات المسجلة">Registered accounts</small>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card p-3 text-center h-100 border-warning-subtle">
+        <div class="text-xs text-muted text-uppercase fw-semibold" data-en="Pending Review" data-ar="بانتظار الاعتماد">Pending Review</div>
+        <div class="fs-2 fw-bold text-warning mt-1">{{ stats.pending }}</div>
+        <small class="text-muted" data-en="Awaiting admin approval" data-ar="بانتظار موافقة الإدارة">Awaiting admin approval</small>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card p-3 text-center h-100">
+        <div class="text-xs text-muted text-uppercase fw-semibold" data-en="Approved Staff" data-ar="الموظفون المعتمدون">Approved Staff</div>
+        <div class="fs-2 fw-bold text-success mt-1">{{ stats.approved }}</div>
+        <small class="text-muted" data-en="Full system clearance" data-ar="صلاحية كاملة">Full system clearance</small>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card p-3 text-center h-100">
+        <div class="text-xs text-muted text-uppercase fw-semibold" data-en="Rejected Requests" data-ar="الطلبات المرفوضة">Rejected Requests</div>
+        <div class="fs-2 fw-bold text-danger mt-1">{{ stats.rejected }}</div>
+        <small class="text-muted" data-en="Declined accounts" data-ar="الحسابات المرفوضة">Declined accounts</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter & Search Toolbar -->
+  <div class="card p-3 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <!-- Status Pills -->
+      <div class="btn-group" role="group" aria-label="Filter status">
+        <a href="{{ url_for('auth.users', status='all', q=search_query) }}" class="btn btn-sm {{ 'btn-primary' if current_status == 'all' else 'btn-outline-secondary' }}">
+          <span data-en="All Accounts" data-ar="جميع الحسابات">All Accounts</span>
+          <span class="badge {{ 'bg-light text-dark' if current_status == 'all' else 'badge-secondary' }} ms-1">{{ stats.total }}</span>
+        </a>
+        <a href="{{ url_for('auth.users', status='pending', q=search_query) }}" class="btn btn-sm {{ 'btn-warning' if current_status == 'pending' else 'btn-outline-warning' }}">
+          <span data-en="Pending Approval" data-ar="قيد الانتظار">Pending Approval</span>
+          <span class="badge {{ 'bg-dark' if current_status == 'pending' else 'badge-warning' }} ms-1">{{ stats.pending }}</span>
+        </a>
+        <a href="{{ url_for('auth.users', status='approved', q=search_query) }}" class="btn btn-sm {{ 'btn-success' if current_status == 'approved' else 'btn-outline-success' }}">
+          <span data-en="Approved" data-ar="معتمد">Approved</span>
+          <span class="badge {{ 'bg-light text-dark' if current_status == 'approved' else 'badge-success' }} ms-1">{{ stats.approved }}</span>
+        </a>
+        <a href="{{ url_for('auth.users', status='rejected', q=search_query) }}" class="btn btn-sm {{ 'btn-danger' if current_status == 'rejected' else 'btn-outline-danger' }}">
+          <span data-en="Rejected" data-ar="مرفوض">Rejected</span>
+          <span class="badge {{ 'bg-light text-dark' if current_status == 'rejected' else 'badge-danger' }} ms-1">{{ stats.rejected }}</span>
+        </a>
+      </div>
+
+      <!-- Search Form -->
+      <form method="GET" action="{{ url_for('auth.users') }}" class="d-flex gap-2">
+        <input type="hidden" name="status" value="{{ current_status }}" />
+        <div class="input-icon-wrap" style="min-width: 240px;">
+          <i class="bi bi-search input-icon"></i>
+          <input type="text" name="q" value="{{ search_query }}" class="form-control" placeholder="Search name, user, dept..." data-en-placeholder="Search name, user, dept..." data-ar-placeholder="ابحث بالاسم، الحساب، القسم..." />
+        </div>
+        <button type="submit" class="btn btn-sm btn-secondary" data-en="Search" data-ar="بحث">Search</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Users Table -->
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table custom-table mb-0">
+        <thead>
+          <tr>
+            <th data-en="User" data-ar="المستخدم">User</th>
+            <th data-en="Department" data-ar="القسم">Department</th>
+            <th data-en="Role" data-ar="الدور">Role</th>
+            <th data-en="Approval Status" data-ar="حالة الاعتماد">Approval Status</th>
+            <th data-en="Account State" data-ar="حالة الحساب">Account State</th>
+            <th data-en="Registered" data-ar="تاريخ التسجيل">Registered</th>
+            <th data-en="Actions" data-ar="الإجراءات">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if users %}
+            {% for u in users %}
+            <tr>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="user-avatar-badge">
+                    {% if u.profile_image %}
+                      <img src="{{ url_for('uploaded_file', filename=u.profile_image) }}" alt="{{ u.full_name or u.username }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;" />
+                    {% else %}
+                      {{ u.username[0]|upper }}
+                    {% endif %}
+                  </div>
+                  <div>
+                    <div class="fw-semibold">{{ u.full_name or u.username }}</div>
+                    <small class="text-muted">@{{ u.username }} &bull; {{ u.email }}</small>
+                  </div>
+                </div>
+              </td>
+              <td>{{ u.department or 'Computer Engineering - Al-Nahrain University' }}</td>
+              <td>
+                {% if u.role == 'super_admin' %}
+                  <span class="badge badge-info">Super Admin</span>
+                {% elif u.role == 'admin' %}
+                  <span class="badge badge-primary">Administrator</span>
+                {% else %}
+                  <span class="badge badge-secondary">Staff</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if u.status == 'pending' %}
+                  <span class="status-badge status-pending" data-en="Pending Review" data-ar="قيد المراجعة">Pending Review</span>
+                {% elif u.status == 'approved' %}
+                  <span class="status-badge status-approved" data-en="Approved" data-ar="معتمد">Approved</span>
+                {% elif u.status == 'rejected' %}
+                  <span class="status-badge status-rejected" data-en="Rejected" data-ar="مرفوض">Rejected</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if u.is_active %}
+                  <span class="badge badge-success" data-en="Active" data-ar="نشط">Active</span>
+                {% else %}
+                  <span class="badge badge-danger" data-en="Deactivated" data-ar="معطل">Deactivated</span>
+                {% endif %}
+              </td>
+              <td class="text-xs text-muted">{{ u.created_at.strftime('%Y-%m-%d') if u.created_at else '' }}</td>
+              <td>
+                <div class="d-flex gap-1 align-items-center flex-wrap">
+                  {% if u.status == 'pending' %}
+                    <!-- Quick Approve -->
+                    <form method="POST" action="{{ url_for('auth.approve_user', user_id=u.id, status=current_status) }}" class="d-inline">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                      <button type="submit" class="btn btn-xs btn-success" title="Approve account">
+                        <i class="bi bi-check-lg me-1"></i><span data-en="Approve" data-ar="اعتماد">Approve</span>
+                      </button>
+                    </form>
+                  {% endif %}
+
+                  {% if u.status == 'pending' and u.id != current_user.id %}
+                    <form method="POST" action="{{ url_for('auth.reject_user', user_id=u.id, status=current_status) }}" class="d-inline" onsubmit="return confirm('هل أنت متأكد من رفض وتعطيل حساب ' + '{{ u.username }}' + '؟\nAre you sure you want to reject and deactivate user {{ u.username }}?');">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                      <button type="submit" class="btn btn-xs btn-outline-warning" title="Reject and deactivate account">
+                        <i class="bi bi-person-x me-1"></i><span data-en="Reject" data-ar="رفض">Reject</span>
+                      </button>
+                    </form>
+                  {% endif %}
+
+                  {% if u.status == 'approved' %}
+                    <!-- Edit User Modal Trigger -->
+                    <button type="button" class="btn btn-xs btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editModal{{ u.id }}" title="Edit user details">
+                      <i class="bi bi-pencil-square me-1"></i><span data-en="Edit" data-ar="تعديل">Edit</span>
+                    </button>
+
+                    {% if u.is_active and u.id != current_user.id %}
+                      <!-- Deactivate -->
+                      <form method="POST" action="{{ url_for('auth.deactivate_user', user_id=u.id, status=current_status) }}" class="d-inline" onsubmit="return confirm('هل أنت متأكد من تعطيل حساب ' + '{{ u.username }}' + '؟\nAre you sure you want to deactivate user {{ u.username }}?');">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                        <button type="submit" class="btn btn-xs btn-outline-warning" title="Deactivate account">
+                          <i class="bi bi-lock me-1"></i><span data-en="Deactivate" data-ar="تعطيل">Deactivate</span>
+                        </button>
+                      </form>
+                    {% endif %}
+
+                    {% if u.id != current_user.id %}
+                      <!-- Reset Password -->
+                      <form method="POST" action="{{ url_for('auth.admin_reset_password', user_id=u.id, status=current_status) }}" class="d-inline" onsubmit="return confirm('هل أنت متأكد من إعادة تعيين كلمة مرور ' + '{{ u.username }}' + ' إلى كلمة المرور الافتراضية؟\nAre you sure you want to reset user {{ u.username }} password to the default?');">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                        <button type="submit" class="btn btn-xs btn-outline-secondary" title="Reset password to default">
+                          <i class="bi bi-key me-1"></i><span data-en="Reset Password" data-ar="إعادة تعيين كلمة المرور">Reset Password</span>
+                        </button>
+                      </form>
+                    {% endif %}
+                  {% endif %}
+
+                  {% if u.id != current_user.id and u.uploaded_documents.count() == 0 %}
+                    <!-- Delete -->
+                    <form method="POST" action="{{ url_for('auth.delete_user', user_id=u.id, status=current_status) }}" class="d-inline" onsubmit="return confirm('هل أنت متأكد من حذف حساب ' + '{{ u.username }}' + ' نهائياً؟ لا يمكن التراجع عن هذا الإجراء.\nAre you sure you want to permanently delete user {{ u.username }}? This cannot be undone.');">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                      <button type="submit" class="btn btn-xs btn-danger" title="Delete account permanently">
+                        <i class="bi bi-trash me-1"></i><span data-en="Delete" data-ar="حذف">Delete</span>
+                      </button>
+                    </form>
+                  {% endif %}
+                </div>
+
+                <!-- EDIT USER MODAL -->
+                <div class="modal fade" id="editModal{{ u.id }}" tabindex="-1" aria-labelledby="editModalLabel{{ u.id }}" aria-hidden="true">
+                  <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="editModalLabel{{ u.id }}">
+                          <span data-en="Edit User:" data-ar="تعديل بيانات المستخدم:">Edit User:</span> {{ u.username }}
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <form method="POST" action="{{ url_for('auth.update_user', user_id=u.id, status=current_status) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                        <div class="modal-body text-start">
+                          <div class="mb-3">
+                            <label class="form-label" data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
+                            <input type="text" name="full_name" class="form-control" value="{{ u.full_name or '' }}" placeholder="Enter full name" />
+                          </div>
+
+                          <div class="mb-3">
+                            <label class="form-label" data-en="Role" data-ar="الدور">Role</label>
+                            {% if u.id == current_user.id %}
+                              <input type="text" class="form-control" value="{{ 'Super Admin' if u.is_super_admin() else 'Administrator' }} (Current Session)" disabled />
+                              <input type="hidden" name="role" value="{{ u.role }}" />
+                              <small class="text-muted text-xs" data-en="You cannot change your own admin role." data-ar="لا يمكنك تغيير دورك الإداري الحالي.">You cannot change your own admin role.</small>
+                            {% elif current_user.is_super_admin() %}
+                              <select name="role" class="form-select">
+                                <option value="staff" {% if u.role == 'staff' %}selected{% endif %}>Staff</option>
+                                <option value="admin" {% if u.role == 'admin' %}selected{% endif %}>Administrator</option>
+                              </select>
+                              <small class="text-muted text-xs" data-en="Super administrator: you can promote or demote accounts." data-ar="مدير النظام الأعلى: يمكنك ترقية أو تنزيل الحسابات.">Super administrator: you can promote or demote accounts.</small>
+                            {% else %}
+                              <input type="text" class="form-control" value="{{ 'Super Admin' if u.is_super_admin() else ('Administrator' if u.role == 'admin' else 'Staff') }}" disabled />
+                              <input type="hidden" name="role" value="{{ u.role }}" />
+                              <small class="text-muted text-xs" data-en="Only a super administrator can change account roles." data-ar="فقط مدير النظام الأعلى يمكنه تغيير الأدوار.">Only a super administrator can change account roles.</small>
+                            {% endif %}
+                          </div>
+
+                          <div class="mb-3">
+                            <label class="form-label" data-en="Department" data-ar="القسم">Department</label>
+                            <select name="department" class="form-select">
+                              <option value="" {% if not u.department %}selected{% endif %}>— Unassigned —</option>
+                              {% for dept_code, dept_name in departments %}
+                              <option value="{{ dept_code }}" {% if u.department == dept_code %}selected{% endif %}>{{ dept_name }}</option>
+                              {% endfor %}
+                            </select>
+                          </div>
+
+                          <div class="mb-3">
+                            <label class="form-label" data-en="Approval Status" data-ar="حالة الاعتماد">Approval Status</label>
+                            {% if u.id == current_user.id %}
+                              <input type="text" class="form-control" value="Approved (Current Session)" disabled />
+                              <input type="hidden" name="status" value="approved" />
+                            {% else %}
+                              <select name="status" class="form-select">
+                                <option value="pending" {% if u.status == 'pending' %}selected{% endif %}>Pending Review</option>
+                                <option value="approved" {% if u.status == 'approved' %}selected{% endif %}>Approved</option>
+                                <option value="rejected" {% if u.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                              </select>
+                            {% endif %}
+                          </div>
+
+                          <div class="form-check mt-3">
+                            {% if u.id == current_user.id %}
+                              <input class="form-check-input" type="checkbox" checked disabled />
+                              <input type="hidden" name="is_active" value="1" />
+                              <label class="form-check-label text-sm" data-en="Active account (current administrator)" data-ar="حساب مفعل (المدير الحالي)">
+                                Active account (current administrator)
+                              </label>
+                            {% else %}
+                              <input class="form-check-input" type="checkbox" name="is_active" id="activeCheck{{ u.id }}" value="1" {% if u.is_active %}checked{% endif %} />
+                              <label class="form-check-label text-sm" for="activeCheck{{ u.id }}" data-en="Active account (can log in when approved)" data-ar="حساب مفعل (يمكنه تسجيل الدخول عند اعتماده)">
+                                Active account (can log in when approved)
+                              </label>
+                            {% endif %}
+                          </div>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+                          <button type="submit" class="btn btn-primary" data-en="Save Changes" data-ar="حفظ التعديلات">Save Changes</button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+                <!-- END MODAL -->
+
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="7" class="text-center py-5 text-muted">
+                <i class="bi bi-people d-block mb-2" style="font-size: 2rem;"></i>
+                <span data-en="No users found for this filter." data-ar="لم يتم العثور على مستخدمين لهذا الفلتر.">No users found for this filter.</span>
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Bootstrap Bundle JS for Modal interactions -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Native modal fallback so modals ALWAYS open and close smoothly
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('[data-bs-toggle="modal"]').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('data-bs-target');
+        const modal = document.querySelector(targetId);
+        if (modal) {
+          modal.classList.add('show');
+          modal.style.display = 'block';
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-bs-dismiss="modal"]').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        const modal = this.closest('.modal');
+        if (modal) {
+          modal.classList.remove('show');
+          modal.style.display = 'none';
+        }
+      });
+    });
+
+    // Close modal if user clicks outside of modal-content
+    document.querySelectorAll('.modal').forEach(function(modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          modal.classList.remove('show');
+          modal.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}
+

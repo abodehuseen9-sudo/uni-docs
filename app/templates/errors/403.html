@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}403 — Access Denied{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Home</a></span>
+<span class="breadcrumb-item active">403 Forbidden</span>
+{% endblock %}
+
+{% block content %}
+<div class="error-page-container">
+  <div class="card error-card text-center">
+    <div class="error-badge badge-warning">403</div>
+    <div class="error-icon-wrapper mb-3">
+      <i class="bi bi-shield-lock-fill text-warning" style="font-size: 3rem;"></i>
+    </div>
+    <h2 class="error-title" data-en="Access Restricted" data-ar="تم تقييد الوصول">Access Restricted</h2>
+    <p class="error-desc text-muted mb-4" data-en="You do not have administrative clearance to access this department or resource. If you believe this is in error, contact your system administrator." data-ar="ليس لديك صلاحية إدارية للوصول إلى هذا القسم أو هذا المستند. يرجى مراجعة مسؤول النظام.">
+      You do not have administrative clearance to access this department or resource. If you believe this is in error, contact your system administrator.
+    </p>
+    <div class="error-actions d-flex justify-content-center gap-3">
+      <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary">
+        <i class="bi bi-house-door-fill me-1"></i>
+        <span data-en="Back to Dashboard" data-ar="العودة للوحة التحكم">Back to Dashboard</span>
+      </a>
+      <a href="javascript:history.back()" class="btn btn-secondary">
+        <i class="bi bi-arrow-left me-1"></i>
+        <span data-en="Previous Page" data-ar="الصفحة السابقة">Previous Page</span>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

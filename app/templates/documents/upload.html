@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Upload & Extract Document — UniDocs{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Dashboard</a></span>
+<span class="breadcrumb-item"><a href="{{ url_for('documents.index') }}">Documents</a></span>
+<span class="breadcrumb-item active" data-en="Upload &amp; Extract" data-ar="رفع واستخراج">Upload &amp; Extract</span>
+{% endblock %}
+
+{% block content %}
+<div class="upload-container">
+  <!-- Header -->
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="page-title" data-en="Upload & Extract Document" data-ar="رفع واستخراج نصوص الوثيقة">Upload &amp; Extract Document</h2>
+      <p class="page-subtitle text-muted" data-en="Upload a PDF (native or scanned), Word DOCX, or a JPG/PNG image. PyMuPDF with Tesseract OCR fallback automatically extracts plain text." data-ar="قم برفع ملف PDF (رقمي أو ممسوح ضوئياً) أو Word DOCX أو صورة JPG/PNG. يقوم النظام باستخراج النصوص آلياً مع التبديل التلقائي للتعرف الضوئي OCR.">
+        Upload a PDF (native or scanned), Word DOCX, or a JPG/PNG image. PyMuPDF with Tesseract OCR fallback automatically extracts plain text.
+      </p>
+    </div>
+    <div>
+      <a href="{{ url_for('documents.index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left me-1"></i>
+        <span data-en="Back to Document Registry" data-ar="العودة لسجل الوثائق">Back to Document Registry</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <div class="card p-4">
+        <form method="POST" action="{{ url_for('documents.upload') }}" enctype="multipart/form-data" id="uploadForm" novalidate>
+          {{ form.hidden_tag() }}
+
+          <!-- Drag & Drop Zone -->
+          <div class="dropzone p-5 text-center mb-4" id="dropArea" style="cursor: pointer; border: 2px dashed var(--border-color); border-radius: var(--radius-lg); background: var(--bg-tertiary); transition: all var(--transition-fast);">
+            <div class="dropzone-icon mb-3">
+              <i class="bi bi-cloud-arrow-up-fill text-brand" style="font-size: 3.5rem;"></i>
+            </div>
+            <h5 class="dropzone-title fw-bold mb-1" id="dropTitle" data-en="Drag & drop your document here, or browse files" data-ar="اسحب وأفلت ملف الوثيقة هنا، أو انقر للاختيار">
+              Drag &amp; drop your document here, or browse files
+            </h5>
+            <p class="text-muted text-sm mb-3" data-en="Allowed formats: PDF, DOCX, DOC, JPG, PNG (up to 16MB)" data-ar="الصيغ المسموحة: PDF، DOCX، DOC، JPG، PNG (حتى 16 ميجابايت)">
+              Allowed formats: PDF, DOCX, DOC, JPG, PNG (up to 16MB)
+            </p>
+            {{ form.file(class="d-none", id="fileInput", accept=".pdf,.docx,.doc,.jpg,.jpeg,.png") }}
+            <button type="button" class="btn btn-outline-primary btn-sm" onclick="document.getElementById('fileInput').click()">
+              <i class="bi bi-folder2-open me-1"></i>
+              <span data-en="Select Document File" data-ar="تحديد ملف الوثيقة">Select Document File</span>
+            </button>
+            <div id="fileSelectedBadge" class="mt-3 d-none">
+              <span class="badge badge-success px-3 py-2 text-sm">
+                <i class="bi bi-file-earmark-check-fill me-1"></i>
+                <span id="selectedFileName"></span>
+              </span>
+            </div>
+            {% for error in form.file.errors %}
+              <div class="invalid-feedback d-block mt-2">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <!-- Document Intake Metadata -->
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label" data-en="Document Title (Optional)" data-ar="عنوان الوثيقة (اختياري)">Document Title (Optional)</label>
+              {{ form.title(class="form-control", placeholder="Leave blank to use original filename") }}
+              <small class="text-muted text-xs" data-en="Will default to filename if left empty" data-ar="سيتم استخدام اسم الملف تلقائياً في حال تركه فارغاً">Will default to filename if left empty</small>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" data-en="Department Assignment" data-ar="القسم المختص">Department Assignment</label>
+              {{ form.department(class="form-select") }}
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" data-en="Expected Category" data-ar="الفئة المتوقعة">Expected Category</label>
+              {{ form.category_id(class="form-select") }}
+            </div>
+          </div>
+
+          <!-- Extraction notice -->
+          <div class="alert alert-info mt-4 mb-0 d-flex align-items-center gap-2 py-2">
+            <i class="bi bi-info-circle-fill fs-5"></i>
+            <small data-en="After upload, you will review the extracted text and metadata in a split-screen verification interface before it enters the workflow." data-ar="بعد الرفع، ستنتقل إلى واجهة مراجعة مجزأة الشاشة للتحقق من النص المستخرج وتعديل البيانات قبل إدخالها في دورة العمل.">
+              After upload, you will review the extracted text and metadata in a split-screen verification interface before it enters the workflow.
+            </small>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+            <a href="{{ url_for('documents.index') }}" class="btn btn-secondary" data-en="Cancel" data-ar="إلغاء">Cancel</a>
+            <button type="submit" class="btn btn-primary" id="uploadSubmitBtn">
+              <span class="spinner-border spinner-border-sm d-none me-1" id="uploadSpinner" role="status" aria-hidden="true"></span>
+              <i class="bi bi-cloud-arrow-up-fill me-1" id="uploadBtnIcon"></i>
+              <span data-en="Upload & Extract Text" data-ar="رفع واستخراج النصوص">Upload &amp; Extract Text</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.getElementById('fileInput');
+    const dropArea = document.getElementById('dropArea');
+    const selectedBadge = document.getElementById('fileSelectedBadge');
+    const fileNameSpan = document.getElementById('selectedFileName');
+    const form = document.getElementById('uploadForm');
+    const submitBtn = document.getElementById('uploadSubmitBtn');
+    const spinner = document.getElementById('uploadSpinner');
+    const btnIcon = document.getElementById('uploadBtnIcon');
+
+    if (fileInput) {
+      fileInput.addEventListener('change', function() {
+        if (fileInput.files.length > 0) {
+          fileNameSpan.textContent = fileInput.files[0].name;
+          selectedBadge.classList.remove('d-none');
+          dropArea.style.borderColor = 'var(--brand-500)';
+          dropArea.style.background = 'var(--brand-50)';
+        }
+      });
+    }
+
+    if (form) {
+      form.addEventListener('submit', function() {
+        if (fileInput.files.length > 0) {
+          submitBtn.disabled = true;
+          spinner.classList.remove('d-none');
+          btnIcon.classList.add('d-none');
+        }
+      });
+    }
+  });
+</script>
+{% endblock %}

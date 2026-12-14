@@ -1,0 +1,34 @@
+INVOICE
+PrimeEquip Laboratory Supplies
+VAT Registration No: 405144652
+
+Invoice No: FIN-384/2023
+Invoice Date: 28/01/2023
+Due Date: 08/04/2024
+
+BILL TO:
+Faculty of Pharmacy
+Al-Rashid University
+Medina
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Office Chairs (set of 5)            1      $962         $962
+Projector Unit                      20     $2,320       $46,400
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $47,362.00
+                                              VAT (15%): $7,104.30
+                                              TOTAL:     $54,466.30
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 44 days
+Bank: Riyad Bank
+Account No: 4611071065
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-384/2023 in all payment correspondence.
+
+Authorized by: Omar Al-Subaie
+Date: 28/01/2023

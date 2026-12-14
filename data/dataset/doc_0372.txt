@@ -1,0 +1,40 @@
+GRADUATION PROJECT PLAN & SENIOR CAPSTONE SPECIFICATION
+Al-Rashid University
+College of Information Technology
+Academic Term: Summer Session, Academic Year 2023/2024
+
+Project Document Reference: ACD-892/2023
+Date of Submission: 02/01/2023
+
+PROJECT TITLE:
+Autonomous Campus Navigation and Mobile Robotic Mapping Framework
+
+STUDENT INVESTIGATORS & CANDIDATES:
+Lead Student: Reem Al-Subaie (Student ID: U991115)
+Degree Program: Bachelor of Engineering
+Academic Standing: Final Year Senior Undergraduate
+Faculty Supervisor / Advisor: Dr. Yasmin Al-Rashidi
+
+1. ACADEMIC OBJECTIVES & PROJECT SCOPE
+This graduation project plan establishes the academic scope, system architecture, database modeling, 
+and machine learning pipeline implementation for Autonomous Campus Navigation and Mobile Robotic Mapping Framework. The work fulfills final capstone graduation 
+requirements in the College of Information Technology as certified by the faculty academic curriculum committee.
+
+2. METHODOLOGY & TECHNICAL DELIVERABLES
+- Comprehensive literature review on intelligent automation and classification models.
+- Machine learning pipeline development: text preprocessing, TF-IDF feature extraction, and SVM classifiers.
+- Full-stack web application development adhering to university role-based access control and security protocols.
+- Evaluation metrics: accuracy, precision, recall, confusion matrix, and system response time benchmarks.
+- Oral defense before the department academic examination panel and final thesis submission.
+
+3. SEMESTER MILESTONES & WORK PLAN
+- Weeks 1-4: Proposal approval, literature survey, and academic requirements engineering.
+- Weeks 5-8: Dataset preparation, algorithm prototyping, and mid-term evaluation review.
+- Weeks 9-12: Full system deployment, testing, and documentation of results.
+- Weeks 13-15: Final capstone defense and submission of graduation project thesis.
+
+Academic Supervisor Approval:
+Dr. Yasmin Al-Rashidi, Department of College of Information Technology
+Signature: ___________________________
+Dean of Academic Affairs Approval: ___________________________
+Date: 02/01/2023

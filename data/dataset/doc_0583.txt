@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-979/2023
+Date: 03/01/2023
+Department: College of Information Technology
+Vendor: Global Education Publishers
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Books & Journals               2      $755         $1,510
+Books & Journals               6      $3,148       $18,888
+Books & Journals               5      $4,827       $24,135
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $44,533
+
+Payment Terms: Net 30 days
+Authorized Budget: 2024 Departmental Fund
+Fund Source: Capital Budget
+
+This purchase order is valid for 70 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-979/2023.
+
+Prepared by: Amira Al-Mansouri
+Approved by: Nour Al-Qahtani
+Finance Department, Al-Rashid University
+Date: 03/01/2023

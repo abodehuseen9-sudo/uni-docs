@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-351/2024
+Date: 11 February 2024
+Department: College of Education
+Vendor: Global Education Publishers
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Office Furniture               5      $3,504       $17,520
+Lab Chemicals                  7      $1,771       $12,397
+Lab Chemicals                  6      $899         $5,394
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $35,311
+
+Payment Terms: Net 30 days
+Authorized Budget: 2023 Departmental Fund
+Fund Source: Capital Budget
+
+This purchase order is valid for 49 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-351/2024.
+
+Prepared by: Yasmin Al-Enezi
+Approved by: Huda Al-Zahrani
+Finance Department, Al-Rashid University
+Date: 11 February 2024

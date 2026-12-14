@@ -1,0 +1,17 @@
+# python
+__pycache__/
+*.py[code]
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+
+# Database and uploaded files
+instance/
+uploads/
+
+# IDE
+.vscode/

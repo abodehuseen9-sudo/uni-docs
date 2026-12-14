@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>Sign In — UniDocs Automation</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 Utilities + Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-utilities.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Design System & Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/design-system.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+
+  <script>
+    (function() {
+      let savedTheme = localStorage.getItem('uni-doc-theme');
+      if (savedTheme !== 'dark' && savedTheme !== 'light') {
+        savedTheme = 'dark';
+        localStorage.setItem('uni-doc-theme', 'dark');
+      }
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      const savedLang = localStorage.getItem('uni-doc-lang') || 'en';
+      document.documentElement.setAttribute('lang', savedLang);
+      document.documentElement.setAttribute('dir', savedLang === 'ar' ? 'rtl' : 'ltr');
+    })();
+  </script>
+</head>
+<body class="login-body">
+
+<div class="login-split-container">
+  <!-- LEFT BRANDING PANEL -->
+  <div class="login-brand-panel">
+    <div class="brand-panel-content">
+      <div class="brand-header">
+        <div class="brand-logo-wrap">
+          <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo" width="48" height="48" />
+        </div>
+        <div class="brand-titles">
+          <h1 class="brand-title">UniDocs Automation</h1>
+          <p class="brand-subtitle" data-en="Intelligent University Document Automation" data-ar="نظام أتمتة الوثائق الإدارية الجامعية الذكي">Intelligent University Document Automation</p>
+        </div>
+      </div>
+
+      <div class="brand-features">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="bi bi-cpu-fill"></i>
+          </div>
+          <div class="feature-text">
+            <h4 data-en="AI Classification & Extraction" data-ar="التصنيف والاستخراج بالذكاء الاصطناعي">AI Classification &amp; Extraction</h4>
+            <p data-en="MultinomialNB & LinearSVC pipelines automatically categorize and extract metadata from incoming documents." data-ar="خوارزميات التعلم الآلي تصنف وتستخرج البيانات الوصفية من الوثائق الواردة بدقة.">MultinomialNB &amp; LinearSVC pipelines automatically categorize and extract metadata from incoming documents.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="bi bi-file-earmark-diff-fill"></i>
+          </div>
+          <div class="feature-text">
+            <h4 data-en="OCR & Text Processing" data-ar="التعرف البصري ومعالجة النصوص">OCR &amp; Text Processing</h4>
+            <p data-en="PyMuPDF with Tesseract OCR fallback handles native PDFs, scans, and Word DOCX files seamlessly." data-ar="استخراج النصوص من ملفات PDF الممسوحة ضوئياً ومستندات Word بسلاسة.">PyMuPDF with Tesseract OCR fallback handles native PDFs, scans, and Word DOCX files seamlessly.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="bi bi-kanban-fill"></i>
+          </div>
+          <div class="feature-text">
+            <h4 data-en="Workflow & Tracking" data-ar="سير العمل والمتابعة">Workflow &amp; Tracking</h4>
+            <p data-en="Full audit history, departmental role-based access, and Kanban tracking for administrative approvals." data-ar="سجل تدقيق كامل، وصلاحيات حسب الأقسام، ولوحة كانبان لمتابعة الاعتمادات الإدارية.">Full audit history, departmental role-based access, and Kanban tracking for administrative approvals.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-footer-note">
+        <span data-en="Graduation Project &bull; Intelligent Administrative Systems" data-ar="مشروع التخرج &bull; الأنظمة الإدارية الذكية">Graduation Project &bull; Intelligent Administrative Systems</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT LOGIN FORM PANEL -->
+  <div class="login-form-panel">
+    <div class="login-panel-top-controls">
+      <!-- Theme Switcher -->
+      <button type="button" class="btn-icon" id="theme-toggle" onclick="toggleTheme()" title="Switch Theme">
+        <i class="bi bi-moon-stars-fill"></i>
+      </button>
+      <!-- Language Switcher -->
+      <button type="button" class="btn-icon lang-toggle-btn" id="lang-toggle" onclick="toggleLanguage()" title="Switch Language">
+        <span id="lang-code">عربي</span>
+      </button>
+    </div>
+
+    <div class="login-box">
+      <div class="login-header">
+        <h2 class="login-title" data-en="Welcome back" data-ar="مرحباً بعودتك">Welcome back</h2>
+        <p class="login-desc" data-en="Sign in with your university administrative credentials" data-ar="سجل دخولك باستخدام بيانات حسابك الجامعي">Sign in with your university administrative credentials</p>
+      </div>
+
+      <!-- Flash messages -->
+      <div id="toast-container" class="toast-container"></div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category if category != 'danger' else 'danger' }} mb-3" role="alert">
+              <i class="bi bi-exclamation-circle-fill me-2"></i> {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <!-- Login Form -->
+      <form method="POST" action="{{ url_for('auth.login', next=request.args.get('next')) }}" class="login-form" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="form-group mb-3">
+          <label class="form-label" for="username" data-en="Username" data-ar="اسم المستخدم">Username</label>
+          <div class="input-icon-wrap">
+            <i class="bi bi-person input-icon"></i>
+            {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""), id="username") }}
+          </div>
+          {% for error in form.username.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="form-group mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label mb-0" for="password" data-en="Password" data-ar="كلمة المرور">Password</label>
+          </div>
+          <div class="input-icon-wrap">
+            <i class="bi bi-lock input-icon"></i>
+            {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), id="password") }}
+          </div>
+          {% for error in form.password.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between mb-4">
+          <div class="form-check">
+            {{ form.remember(class="form-check-input", id="remember") }}
+            <label class="form-check-label text-sm" for="remember" data-en="Remember me" data-ar="تذكرني">Remember me</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block w-100 btn-submit" id="submit-btn">
+          <span class="btn-spinner spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+          <span class="btn-text" data-en="Sign In to System" data-ar="تسجيل الدخول للنظام">Sign In to System</span>
+          <i class="bi bi-arrow-right ms-2 btn-arrow"></i>
+        </button>
+      </form>
+
+      <div class="text-center mt-3">
+        <a href="{{ url_for('auth.reset_request') }}" class="text-sm text-muted text-decoration-none" data-en="Forgot your password?" data-ar="نسيت كلمة المرور؟">نسيت كلمة المرور؟</a>
+      </div>
+
+      <div class="login-footer mt-4 pt-3 border-top text-center">
+        <p class="text-sm text-muted mb-0">
+          <span data-en="New university staff member?" data-ar="موظف جامعي جديد؟">New university staff member?</span>
+          <a href="{{ url_for('auth.signup') }}" class="text-brand fw-semibold text-decoration-none ms-1">
+            <span data-en="Request Account Access" data-ar="طلب تسجيل حساب">Request Account Access</span> &rarr;
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<script>
+  function applyLanguage(lang) {
+    const root = document.documentElement;
+    root.setAttribute('lang', lang);
+    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    localStorage.setItem('uni-doc-lang', lang);
+    const langCode = document.getElementById('lang-code');
+    if (langCode) langCode.textContent = lang === 'ar' ? 'EN' : 'عربي';
+
+    document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+      el.textContent = lang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    });
+  }
+
+  function toggleLanguage() {
+    const currentLang = localStorage.getItem('uni-doc-lang') || 'en';
+    applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const savedLang = localStorage.getItem('uni-doc-lang') || 'en';
+    applyLanguage(savedLang);
+
+    const form = document.querySelector('.login-form');
+    if (form) {
+      form.addEventListener('submit', function() {
+        const btn = document.getElementById('submit-btn');
+        if (btn) {
+          const spinner = btn.querySelector('.btn-spinner');
+          const arrow = btn.querySelector('.btn-arrow');
+          if (spinner) spinner.classList.remove('d-none');
+          if (arrow) arrow.classList.add('d-none');
+        }
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,37 @@
+INVOICE
+SafeNet IT Systems
+VAT Registration No: 365287051
+
+Invoice No: FIN-643/2023
+Invoice Date: 9 November 2025
+Due Date: 27 July 2025
+
+BILL TO:
+Faculty of Engineering
+Al-Rashid University
+Khobar
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Research Software License           16     $1,804       $28,864
+Laptop Computers                    6      $3,227       $19,362
+Laptop Computers                    5      $1,090       $5,450
+Lab Equipment                       3      $3,963       $11,889
+Laptop Computers                    19     $1,399       $26,581
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $92,146.00
+                                              VAT (15%): $13,821.90
+                                              TOTAL:     $105,967.90
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 45 days
+Bank: Al-Rajhi Bank
+Account No: 8851095587
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-643/2023 in all payment correspondence.
+
+Authorized by: Yasmin Al-Otaibi
+Date: 9 November 2025

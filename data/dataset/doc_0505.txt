@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-889/2025
+Date: 2024-05-16
+Department: Department of Architecture
+Vendor: Global Education Publishers
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Office Furniture               1      $4,476       $4,476
+Computer Equipment             1      $2,581       $2,581
+Books & Journals               4      $2,981       $11,924
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $18,981
+
+Payment Terms: Net 30 days
+Authorized Budget: 2023 Departmental Fund
+Fund Source: Operating Budget
+
+This purchase order is valid for 82 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-889/2025.
+
+Prepared by: Hassan Al-Mansouri
+Approved by: Reem Al-Khalidi
+Finance Department, Al-Rashid University
+Date: 2024-05-16

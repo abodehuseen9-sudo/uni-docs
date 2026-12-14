@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <!-- Rounded Luxury Obsidian Container with Golden Trim -->
+  <rect width="48" height="48" rx="12" fill="#0d0d12" stroke="url(#goldGrad)" stroke-width="1.8" />
+  
+  <!-- Graduation Cap Top in Royal Gold -->
+  <path d="M24 13L37 19L24 25L11 19L24 13Z" fill="url(#goldGrad)" stroke="#fef08a" stroke-width="0.8" stroke-linejoin="round"/>
+  
+  <!-- Cap Lower Arch -->
+  <path d="M16 22.5V28C16 30.5 19.5 32.5 24 32.5C28.5 32.5 32 30.5 32 28V22.5" stroke="#d4af37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  
+  <!-- Golden Tassel & Jewel -->
+  <path d="M35 20.5V29C35 29.8 34.3 30.5 33.5 30.5" stroke="#fcd34d" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="33.5" cy="31.5" r="1.5" fill="#fef08a"/>
+  
+  <!-- Document Accent Gold lines -->
+  <path d="M20 37H28" stroke="#d4af37" stroke-width="2" stroke-linecap="round" opacity="0.95"/>
+
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+  </defs>
+</svg>

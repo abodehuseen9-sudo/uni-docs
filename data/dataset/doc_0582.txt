@@ -1,0 +1,35 @@
+INVOICE
+Arabian Maintenance Services
+VAT Registration No: 113008090
+
+Invoice No: FIN-618/2023
+Invoice Date: 24 December 2025
+Due Date: 14 April 2023
+
+BILL TO:
+College of Education
+Al-Rashid University
+Mecca
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Textbooks (bulk)                    3      $3,194       $9,582
+Printer Cartridges                  13     $1,854       $24,102
+Office Chairs (set of 5)            2      $2,531       $5,062
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $38,746.00
+                                              VAT (15%): $5,811.90
+                                              TOTAL:     $44,557.90
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 28 days
+Bank: Al-Rajhi Bank
+Account No: 7735311158
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-618/2023 in all payment correspondence.
+
+Authorized by: Rana Al-Enezi
+Date: 24 December 2025

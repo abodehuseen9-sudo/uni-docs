@@ -1,0 +1,35 @@
+INVOICE
+Gulf Stationery Traders
+VAT Registration No: 425190875
+
+Invoice No: FIN-324/2025
+Invoice Date: 2024-09-22
+Due Date: 21/09/2023
+
+BILL TO:
+Faculty of Law
+Al-Rashid University
+Mecca
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Office Chairs (set of 5)            17     $933         $15,861
+Research Software License           5      $641         $3,205
+Printer Cartridges                  8      $3,376       $27,008
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $46,074.00
+                                              VAT (15%): $6,911.10
+                                              TOTAL:     $52,985.10
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 15 days
+Bank: National Commercial Bank
+Account No: 5428529806
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-324/2025 in all payment correspondence.
+
+Authorized by: Samir Al-Subaie
+Date: 2024-09-22

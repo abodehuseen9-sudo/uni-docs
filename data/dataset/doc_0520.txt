@@ -1,0 +1,37 @@
+INVOICE
+Global Education Publishers
+VAT Registration No: 509041030
+
+Invoice No: FIN-820/2023
+Invoice Date: 2025-08-16
+Due Date: 16/07/2024
+
+BILL TO:
+Department of Physics
+Al-Rashid University
+Riyadh
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Laptop Computers                    18     $3,406       $61,308
+Lab Equipment                       18     $4,574       $82,332
+Research Software License           9      $2,093       $18,837
+Laptop Computers                    5      $3,694       $18,470
+Laptop Computers                    2      $1,160       $2,320
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $183,267.00
+                                              VAT (15%): $27,490.05
+                                              TOTAL:     $210,757.05
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 33 days
+Bank: Riyad Bank
+Account No: 9293333507
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-820/2023 in all payment correspondence.
+
+Authorized by: Amira Al-Harbi
+Date: 2025-08-16

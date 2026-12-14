@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}500 — Internal Server Error{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Home</a></span>
+<span class="breadcrumb-item active">500 Server Error</span>
+{% endblock %}
+
+{% block content %}
+<div class="error-page-container">
+  <div class="card error-card text-center">
+    <div class="error-badge badge-danger">500</div>
+    <div class="error-icon-wrapper mb-3">
+      <i class="bi bi-exclamation-octagon-fill text-danger" style="font-size: 3rem;"></i>
+    </div>
+    <h2 class="error-title" data-en="Internal Server Error" data-ar="خطأ في الخادم الداخلي">Internal Server Error</h2>
+    <p class="error-desc text-muted mb-4" data-en="An unexpected server error occurred during document processing. The administrator has been notified and the event logged." data-ar="حدث خطأ غير متوقع أثناء معالجة المستندات. تم تسجيل الحادثة وإخطار الدعم الفني.">
+      An unexpected server error occurred during document processing. The administrator has been notified and the event logged.
+    </p>
+    <div class="error-actions d-flex justify-content-center gap-3">
+      <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary">
+        <i class="bi bi-arrow-clockwise me-1"></i>
+        <span data-en="Retry & Return to Dashboard" data-ar="إعادة المحاولة والعودة">Retry & Return to Dashboard</span>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

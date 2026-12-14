@@ -1,0 +1,35 @@
+INVOICE
+TechGear Solutions Ltd.
+VAT Registration No: 543070745
+
+Invoice No: FIN-140/2025
+Invoice Date: 19 June 2024
+Due Date: 2024-02-16
+
+BILL TO:
+College of Education
+Al-Rashid University
+Riyadh
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Laptop Computers                    17     $1,388       $23,596
+Textbooks (bulk)                    3      $3,001       $9,003
+Projector Unit                      11     $714         $7,854
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $40,453.00
+                                              VAT (15%): $6,067.95
+                                              TOTAL:     $46,520.95
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 31 days
+Bank: SABB
+Account No: 4534096467
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-140/2025 in all payment correspondence.
+
+Authorized by: Samir Al-Hamdan
+Date: 19 June 2024

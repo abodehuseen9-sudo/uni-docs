@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}Archive & Search — UniDocs{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Dashboard</a></span>
+<span class="breadcrumb-item active" data-en="Document Archive" data-ar="أرشيف الوثائق">Document Archive</span>
+{% endblock %}
+
+{% block content %}
+<div class="archive-container">
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="page-title" data-en="Institutional Document Archive" data-ar="أرشيف الوثائق المؤسسي">Institutional Document Archive</h2>
+      <p class="page-subtitle text-muted" data-en="Certified and approved university administrative records repository." data-ar="المستودع الرقمي للوثائق والسجلات الإدارية الجامعية المعتمدة.">
+        Certified and approved university administrative records repository.
+      </p>
+    </div>
+    <div>
+      <span class="badge badge-success fs-6">
+        <i class="bi bi-shield-check me-1"></i>
+        <span data-en="Certified Records: {{ pagination.total }}" data-ar="سجلات معتمدة: {{ pagination.total }}">Certified Records: {{ pagination.total }}</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Search & Multi-facet Filter Card -->
+  <div class="card mb-4 p-3 shadow-sm">
+    <form method="GET" action="{{ url_for('archive.index') }}" id="archiveFilterForm">
+      <div class="row g-2 align-items-center">
+        <!-- Search query -->
+        <div class="col-12 col-lg-4">
+          <div class="input-icon-wrap position-relative">
+            <i class="bi bi-search input-icon"></i>
+            <input type="text" id="archiveSearchInput" name="q" value="{{ q or '' }}" class="form-control" placeholder="Search by number, subject, keywords, full-text..." data-en-placeholder="Search by number, subject, keywords, full-text..." data-ar-placeholder="ابحث برقم القيد، الموضوع، الكلمات المفتاحية، أو النص..." autocomplete="off" />
+            <div id="liveSearchResults" class="dropdown-menu w-100 shadow-lg p-2" style="display: none; position: absolute; z-index: 1050; max-height: 320px; overflow-y: auto;"></div>
+          </div>
+        </div>
+
+        <!-- Category -->
+        <div class="col-12 col-sm-6 col-lg-2">
+          <select name="category_id" class="form-select" id="categoryFilter">
+            <option value="" data-en="— All Categories —" data-ar="— كل الفئات —">— All Categories —</option>
+            {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if selected_category == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Department -->
+        <div class="col-12 col-sm-6 col-lg-2">
+          <select name="department" class="form-select" id="deptFilter">
+            <option value="" data-en="— All Departments —" data-ar="— جميع الأقسام —">— All Departments —</option>
+            {% for dept in departments %}
+            <option value="{{ dept }}" {% if selected_department == dept %}selected{% endif %}>{{ dept }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Date Range -->
+        <div class="col-6 col-lg-1">
+          <input type="date" name="date_from" value="{{ date_from or '' }}" class="form-control text-xs" title="From Date" placeholder="From" />
+        </div>
+        <div class="col-6 col-lg-1">
+          <input type="date" name="date_to" value="{{ date_to or '' }}" class="form-control text-xs" title="To Date" placeholder="To" />
+        </div>
+
+        <!-- Actions -->
+        <div class="col-12 col-lg-2 d-flex gap-1">
+          <button type="submit" class="btn btn-primary flex-grow-1">
+            <i class="bi bi-funnel-fill me-1"></i>
+            <span data-en="Filter" data-ar="تصفية">Filter</span>
+          </button>
+          <a href="{{ url_for('archive.index') }}" class="btn btn-outline-secondary" title="Reset Filters">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </a>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Results Table -->
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table custom-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th data-en="Doc #" data-ar="رقم القيد">Doc #</th>
+            <th data-en="Title & Subject" data-ar="العنوان والموضوع">Title &amp; Subject</th>
+            <th data-en="Category" data-ar="الفئة">Category</th>
+            <th data-en="Department" data-ar="القسم">Department</th>
+            <th data-en="Date" data-ar="التاريخ">Date</th>
+            <th data-en="Keywords" data-ar="الكلمات المفتاحية">Keywords</th>
+            <th class="text-end" data-en="Actions" data-ar="الإجراءات">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="archiveTableBody">
+          {% if documents %}
+            {% for doc in documents %}
+            <tr>
+              <td><span class="badge badge-light border font-monospace">{{ doc.document_number or ('DOC-' ~ doc.id) }}</span></td>
+              <td>
+                <div class="fw-semibold text-truncate" style="max-width: 260px;">{{ doc.title }}</div>
+                {% if doc.subject %}
+                <small class="text-muted text-truncate d-block" style="max-width: 260px;">{{ doc.subject }}</small>
+                {% endif %}
+              </td>
+              <td><span class="badge badge-light">{{ doc.category.name if doc.category else 'General' }}</span></td>
+              <td><small class="text-secondary">{{ doc.department or 'Computer Engineering - Al-Nahrain University' }}</small></td>
+              <td class="text-xs text-muted">{{ doc.document_date or (doc.created_at.strftime('%Y-%m-%d') if doc.created_at else '') }}</td>
+              <td>
+                {% if doc.keywords %}
+                <div class="text-truncate text-xs text-muted" style="max-width: 140px;" title="{{ doc.keywords }}">
+                  {{ doc.keywords }}
+                </div>
+                {% else %}
+                <span class="text-muted text-xs">—</span>
+                {% endif %}
+              </td>
+              <td class="text-end">
+                <div class="btn-group btn-group-sm">
+                  <a href="{{ url_for('documents.view', doc_id=doc.id) }}" class="btn btn-outline-primary" data-en="View" data-ar="عرض">
+                    <i class="bi bi-eye"></i>
+                  </a>
+                  <a href="{{ url_for('archive.download', doc_id=doc.id) }}" class="btn btn-outline-secondary" title="Download">
+                    <i class="bi bi-download"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="7" class="text-center py-5 text-muted">
+                <i class="bi bi-archive d-block mb-2" style="font-size: 2.2rem;"></i>
+                <div class="fw-semibold" data-en="No archived documents match your search criteria." data-ar="لم يتم العثور على وثائق مطابقة في الأرشيف.">No archived documents match your search criteria.</div>
+                <small data-en="Try clearing search filters or checking keyword spellings." data-ar="جرب إعادة ضبط معايير التصفية.">Try clearing search filters or checking keyword spellings.</small>
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if pagination.pages > 1 %}
+    <div class="card-footer d-flex justify-content-between align-items-center py-2 px-3">
+      <small class="text-muted">
+        Showing {{ documents|length }} of {{ pagination.total }} records (Page {{ pagination.page }} of {{ pagination.pages }})
+      </small>
+      <nav>
+        <ul class="pagination pagination-sm mb-0">
+          {% if pagination.has_prev %}
+          <li class="page-item">
+            <a class="page-link" href="{{ url_for('archive.index', page=pagination.prev_num, q=q, category_id=selected_category, department=selected_department, date_from=date_from, date_to=date_to) }}">&laquo;</a>
+          </li>
+          {% endif %}
+          {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+            {% if p %}
+              <li class="page-item {% if p == pagination.page %}active{% endif %}">
+                <a class="page-link" href="{{ url_for('archive.index', page=p, q=q, category_id=selected_category, department=selected_department, date_from=date_from, date_to=date_to) }}">{{ p }}</a>
+              </li>
+            {% else %}
+              <li class="page-item disabled"><span class="page-link">…</span></li>
+            {% endif %}
+          {% endfor %}
+          {% if pagination.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="{{ url_for('archive.index', page=pagination.next_num, q=q, category_id=selected_category, department=selected_department, date_from=date_from, date_to=date_to) }}">&raquo;</a>
+          </li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+// Live debounce search
+document.addEventListener('DOMContentLoaded', function() {
+  const input = document.getElementById('archiveSearchInput');
+  const dropdown = document.getElementById('liveSearchResults');
+  let debounceTimeout = null;
+
+  if (!input || !dropdown) return;
+
+  input.addEventListener('input', function() {
+    clearTimeout(debounceTimeout);
+    const query = input.value.trim();
+
+    if (query.length < 2) {
+      dropdown.style.display = 'none';
+      dropdown.innerHTML = '';
+      return;
+    }
+
+    debounceTimeout = setTimeout(function() {
+      fetch(`/archive/api/search?q=${encodeURIComponent(query)}`)
+        .then(response => response.json())
+        .then(data => {
+          if (!data.results || data.results.length === 0) {
+            dropdown.innerHTML = '<div class="p-2 text-muted text-center text-xs">No matching archived documents</div>';
+            dropdown.style.display = 'block';
+            return;
+          }
+
+          let html = '';
+          data.results.forEach(item => {
+            html += `
+              <a href="${item.view_url}" class="dropdown-item d-flex justify-content-between align-items-center py-2 px-3 border-bottom">
+                <div>
+                  <div class="fw-semibold text-sm text-truncate" style="max-width: 280px;">${item.title}</div>
+                  <small class="text-muted">${item.document_number} &bull; ${item.department}</small>
+                </div>
+                <span class="badge badge-light text-xs">${item.category}</span>
+              </a>
+            `;
+          });
+          dropdown.innerHTML = html;
+          dropdown.style.display = 'block';
+        })
+        .catch(err => {
+          console.error('Debounce search error:', err);
+        });
+    }, 250); // 250ms debounce
+  });
+
+  // Close live search dropdown when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!input.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.style.display = 'none';
+    }
+  });
+});
+</script>
+{% endblock %}

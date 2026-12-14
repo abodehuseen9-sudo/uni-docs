@@ -1,0 +1,34 @@
+INVOICE
+Global Education Publishers
+VAT Registration No: 716182316
+
+Invoice No: FIN-884/2024
+Invoice Date: 28/06/2023
+Due Date: 2024-08-08
+
+BILL TO:
+Department of Mathematics
+Al-Rashid University
+Dammam
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Research Software License           5      $1,133       $5,665
+Textbooks (bulk)                    20     $3,058       $61,160
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $66,825.00
+                                              VAT (15%): $10,023.75
+                                              TOTAL:     $76,848.75
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 37 days
+Bank: National Commercial Bank
+Account No: 4064157193
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-884/2024 in all payment correspondence.
+
+Authorized by: Faris Al-Khalidi
+Date: 28/06/2023

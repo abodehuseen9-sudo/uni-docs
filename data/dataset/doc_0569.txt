@@ -1,0 +1,35 @@
+INVOICE
+Gulf Stationery Traders
+VAT Registration No: 124724610
+
+Invoice No: FIN-103/2023
+Invoice Date: 09/04/2023
+Due Date: 7 May 2025
+
+BILL TO:
+College of Business Administration
+Al-Rashid University
+Abha
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Laptop Computers                    3      $3,396       $10,188
+Research Software License           15     $1,281       $19,215
+Laboratory Chemicals                20     $3,164       $63,280
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $92,683.00
+                                              VAT (15%): $13,902.45
+                                              TOTAL:     $106,585.45
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 28 days
+Bank: Riyad Bank
+Account No: 2383323148
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-103/2023 in all payment correspondence.
+
+Authorized by: Ruba Al-Dosari
+Date: 09/04/2023

@@ -1,0 +1,24 @@
+COURSE SYLLABUS & ACADEMIC CURRICULUM SPECIFICATION
+Al-Rashid University
+Faculty of Pharmacy
+Semester: Summer Session 2023/2024
+
+Course Code: CS285
+Course Title: Machine Learning Engineering & Intelligent Software Systems
+Credit Hours: 3 Credit Hours
+Instructor: Dr. Hassan Al-Anazi
+Office Hours: Sunday & Tuesday 10:00 - 12:00
+
+Course Overview & Learning Objectives:
+This undergraduate academic course provides students with fundamental concepts in artificial 
+intelligence, text classification, feature extraction, and full-stack software development. 
+Students undertake a semester-long graduation-level project covering end-to-end design.
+
+Grading & Examination Structure:
+- Midterm Academic Exam: 25%
+- Laboratory Projects & Homework: 25%
+- Capstone Term Project: 25%
+- Final Comprehensive Examination: 25%
+
+Academic Honesty Policy:
+Students must adhere strictly to academic integrity standards of Al-Rashid University.

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Audit Log — UniDocs{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Dashboard</a></span>
+<span class="breadcrumb-item"><a href="{{ url_for('auth.users') }}">User Management</a></span>
+<span class="breadcrumb-item active" data-en="Admin Audit Log" data-ar="سجل تدقيق الأدمن">Admin Audit Log</span>
+{% endblock %}
+
+{% block content %}
+<div class="user-management-container">
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="page-title" data-en="Administrator Audit Log" data-ar="سجل تدقيق الأدمن">Administrator Audit Log</h2>
+      <p class="page-subtitle text-muted" data-en="Oversight of every administrative action performed by admins: approvals, rejections, role changes, resets, deactivations, and deletions." data-ar="متابعة كل الإجراءات الإدارية التي يقوم بها الأدمن: الاعتماد، الرفض، تغيير الأدوار، إعادة التعيين، التعطيل والحذف.">
+        Oversight of every administrative action performed by admins: approvals, rejections, role changes, resets, deactivations, and deletions.
+      </p>
+    </div>
+    <a href="{{ url_for('auth.users') }}" class="btn btn-secondary">
+      <i class="bi bi-arrow-left me-1"></i>
+      <span data-en="Back to Users" data-ar="العودة إلى المستخدمين">Back to Users</span>
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table custom-table mb-0">
+        <thead>
+          <tr>
+            <th data-en="Time" data-ar="الوقت">Time</th>
+            <th data-en="Actor" data-ar="الفاعل">Actor</th>
+            <th data-en="Action" data-ar="الإجراء">Action</th>
+            <th data-en="Target" data-ar="المستهدف">Target</th>
+            <th data-en="Details" data-ar="التفاصيل">Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if entries %}
+            {% for e in entries %}
+            <tr>
+              <td class="text-xs text-muted text-nowrap">{{ e.timestamp.strftime('%Y-%m-%d %H:%M:%S') if e.timestamp else '' }}</td>
+              <td>
+                <span class="fw-semibold">{{ e.actor_username or ('#' ~ e.actor_id) }}</span>
+              </td>
+              <td>
+                {% set action_labels = {
+                  'approve_user': ('Approved User', 'اعتماد مستخدم'),
+                  'reject_user': ('Rejected User', 'رفض مستخدم'),
+                  'deactivate_user': ('Deactivated User', 'تعطيل مستخدم'),
+                  'toggle_active': ('Toggled Active', 'تبديل التفعيل'),
+                  'reset_password': ('Reset Password', 'إعادة تعيين كلمة المرور'),
+                  'delete_user': ('Deleted User', 'حذف مستخدم'),
+                  'update_user': ('Updated User', 'تعديل مستخدم')
+                } %}
+                <span class="badge badge-secondary">{{ e.action }}</span>
+              </td>
+              <td>{{ e.target_username or '—' }}</td>
+              <td class="text-sm text-muted">{{ e.details or '' }}</td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="5" class="text-center py-5 text-muted">
+                <i class="bi bi-shield-check d-block mb-2" style="font-size: 2rem;"></i>
+                <span data-en="No administrative actions recorded yet." data-ar="لم تُسجل أي إجراءات إدارية بعد.">No administrative actions recorded yet.</span>
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+INVOICE
+Global Education Publishers
+VAT Registration No: 966643102
+
+Invoice No: FIN-161/2024
+Invoice Date: 16 March 2024
+Due Date: 12 March 2025
+
+BILL TO:
+College of Arts and Humanities
+Al-Rashid University
+Abha
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Textbooks (bulk)                    14     $4,068       $56,952
+Office Chairs (set of 5)            10     $1,349       $13,490
+Projector Unit                      10     $3,564       $35,640
+Laptop Computers                    20     $1,110       $22,200
+Printer Cartridges                  11     $3,108       $34,188
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $162,470.00
+                                              VAT (15%): $24,370.50
+                                              TOTAL:     $186,840.50
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 17 days
+Bank: National Commercial Bank
+Account No: 7215153583
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-161/2024 in all payment correspondence.
+
+Authorized by: Samir Al-Qahtani
+Date: 16 March 2024

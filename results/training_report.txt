@@ -1,0 +1,69 @@
+======================================================================
+UNIVERSITY DOCUMENT CLASSIFIER — TRAINING REPORT
+======================================================================
+
+Dataset Size:  600 documents
+Train Split:   480 documents (80%)
+Test Split:    120 documents (20%)
+Categories:    6
+
+Categories:
+  [0] Official Correspondence
+  [1] Administrative Requests
+  [2] Meeting Minutes
+  [3] Academic Documents
+  [4] Human Resources Documents
+  [5] Financial Documents
+
+──────────────────────────────────────────────────────────────────────
+5-FOLD STRATIFIED CROSS-VALIDATION RESULTS
+──────────────────────────────────────────────────────────────────────
+
+  MultinomialNB:
+    Fold scores (F1-macro): [1.0, 1.0, 1.0, 1.0, 1.0]
+    Mean F1-macro: 1.0000
+    Std Dev:       0.0000
+
+  LinearSVC:
+    Fold scores (F1-macro): [1.0, 1.0, 1.0, 1.0, 1.0]
+    Mean F1-macro: 1.0000
+    Std Dev:       0.0000
+
+──────────────────────────────────────────────────────────────────────
+SELECTED MODEL: MultinomialNB
+──────────────────────────────────────────────────────────────────────
+
+──────────────────────────────────────────────────────────────────────
+HELD-OUT TEST SET PERFORMANCE (80/20 split)
+──────────────────────────────────────────────────────────────────────
+
+  Accuracy:    1.0000
+  F1-macro:    1.0000
+
+Classification Report:
+                           precision    recall  f1-score   support
+
+  Official Correspondence       1.00      1.00      1.00        20
+  Administrative Requests       1.00      1.00      1.00        20
+          Meeting Minutes       1.00      1.00      1.00        20
+       Academic Documents       1.00      1.00      1.00        20
+Human Resources Documents       1.00      1.00      1.00        20
+      Financial Documents       1.00      1.00      1.00        20
+
+                 accuracy                           1.00       120
+                macro avg       1.00      1.00      1.00       120
+             weighted avg       1.00      1.00      1.00       120
+
+Confusion Matrix:
+  Rows = True labels, Columns = Predicted labels
+  Labels: [0]Official | [1]Administ | [2]Meeting  | [3]Academic | [4]Human Re | [5]Financia
+    20     0     0     0     0     0
+     0    20     0     0     0     0
+     0     0    20     0     0     0
+     0     0     0    20     0     0
+     0     0     0     0    20     0
+     0     0     0     0     0    20
+
+======================================================================
+Model saved to: /home/abdullah/.gemini/antigravity/scratch/uni-doc-system/university-docs/ml/model.joblib
+======================================================================

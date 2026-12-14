@@ -1,0 +1,36 @@
+DEPARTMENTAL BUDGET REPORT
+Al-Rashid University
+Finance Department
+
+Report No: FIN-663/2025
+Department: Faculty of Law
+Fiscal Year: 2023
+Reporting Period: Q3 2023
+Date of Report: 2023-10-01
+
+BUDGET SUMMARY:
+──────────────────────────────────────────────────
+Allocated Budget:          $220,649.00
+Total Expenditures:        $201,851.00
+Remaining Balance:         $18,798.00
+Utilization Rate:          91.5%
+──────────────────────────────────────────────────
+
+EXPENDITURE BREAKDOWN:
+  Personnel Costs:         $111,018
+  Equipment & Supplies:    $40,370
+  Travel & Conferences:    $20,185
+  Research Activities:     $20,185
+  Miscellaneous:           $10,092
+──────────────────────────────────────────────────
+Total:                     $201,851
+
+NOTES:
+The Faculty of Law has maintained expenditures within the approved budget for this period. 
+The department is approaching budget limits and should exercise caution in further spending.
+All expenditures have been verified against original invoices and purchase orders.
+
+Prepared by: Rana Al-Enezi
+Reviewed by: Amira Al-Shehri
+Finance Department, Al-Rashid University
+Date: 2023-10-01

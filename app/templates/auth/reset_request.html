@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>Reset Password — UniDocs Automation</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 Utilities + Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-utilities.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Design System & Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/design-system.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+
+  <script>
+    (function() {
+      let savedTheme = localStorage.getItem('uni-doc-theme');
+      if (savedTheme !== 'dark' && savedTheme !== 'light') {
+        savedTheme = 'dark';
+        localStorage.setItem('uni-doc-theme', 'dark');
+      }
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      const savedLang = localStorage.getItem('uni-doc-lang') || 'en';
+      document.documentElement.setAttribute('lang', savedLang);
+      document.documentElement.setAttribute('dir', savedLang === 'ar' ? 'rtl' : 'ltr');
+    })();
+  </script>
+</head>
+<body class="login-body">
+
+<div class="d-flex align-items-center justify-content-center" style="min-height: 100vh; padding: 2rem 1rem;">
+  <div style="width: 100%; max-width: 460px;">
+    <div class="d-flex justify-content-end gap-2 mb-2">
+      <button type="button" class="btn-icon" id="theme-toggle" onclick="toggleTheme()" title="Switch Theme">
+        <i class="bi bi-moon-stars-fill"></i>
+      </button>
+      <button type="button" class="btn-icon lang-toggle-btn" id="lang-toggle" onclick="toggleLanguage()" title="Switch Language">
+        <span id="lang-code">عربي</span>
+      </button>
+    </div>
+
+    <div class="login-box" style="max-width: 460px;">
+      <div class="login-header">
+        <div class="badge badge-primary mb-2" data-en="Account Recovery" data-ar="استعادة الحساب">Account Recovery</div>
+        <h2 class="login-title" data-en="Reset Password" data-ar="إعادة تعيين كلمة المرور">Reset Password</h2>
+        <p class="login-desc" data-en="Enter your registered email address and we will help you reset your password." data-ar="أدخل بريدك الإلكتروني المسجل وسنساعدك في إعادة تعيين كلمة المرور.">
+          Enter your registered email address and we will help you reset your password.
+        </p>
+      </div>
+
+      <!-- Flash messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category if category != 'danger' else 'danger' }} mb-3" role="alert">
+              <i class="bi bi-exclamation-circle-fill me-2"></i> {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <!-- Reset Request Form -->
+      <form method="POST" action="{{ url_for('auth.reset_request') }}" class="login-form" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="form-group mb-3">
+          <label class="form-label" for="email" data-en="University Email" data-ar="البريد الإلكتروني">University Email</label>
+          <div class="input-icon-wrap">
+            <i class="bi bi-envelope input-icon"></i>
+            {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), id="email") }}
+          </div>
+          {% for error in form.email.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block w-100 btn-submit">
+          <span class="btn-text" data-en="Send Reset Link" data-ar="إرسال رابط إعادة التعيين">Send Reset Link</span>
+          <i class="bi bi-arrow-right ms-2 btn-arrow"></i>
+        </button>
+      </form>
+
+      <div class="login-footer mt-4 pt-3 border-top text-center">
+        <a href="{{ url_for('auth.login') }}" class="text-brand fw-semibold text-decoration-none">
+          <span data-en="Back to Sign In" data-ar="العودة إلى تسجيل الدخول">Back to Sign In</span> &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<script>
+  function applyLanguage(lang) {
+    const root = document.documentElement;
+    root.setAttribute('lang', lang);
+    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    localStorage.setItem('uni-doc-lang', lang);
+    const langCode = document.getElementById('lang-code');
+    if (langCode) langCode.textContent = lang === 'ar' ? 'EN' : 'عربي';
+
+    document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+      el.textContent = lang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    });
+  }
+
+  function toggleLanguage() {
+    const currentLang = localStorage.getItem('uni-doc-lang') || 'en';
+    applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const savedLang = localStorage.getItem('uni-doc-lang') || 'en';
+    applyLanguage(savedLang);
+  });
+</script>
+
+</body>
+</html>

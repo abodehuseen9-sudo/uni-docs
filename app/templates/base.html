@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>{% block title %}Intelligent Administrative Document System{% endblock %} — UniDocs</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}" />
+
+  <!-- Google Fonts: Inter (EN) + IBM Plex Sans Arabic (AR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 (grid & utilities) + Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-utilities.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Design System & Custom Components -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/design-system.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+
+  <!-- Apply theme & direction immediately before render to avoid FOUC -->
+  <script>
+    (function() {
+      let savedTheme = localStorage.getItem('uni-doc-theme');
+      if (savedTheme !== 'dark' && savedTheme !== 'light') {
+        savedTheme = 'dark';
+        localStorage.setItem('uni-doc-theme', 'dark');
+      }
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      const savedLang = localStorage.getItem('uni-doc-lang') || 'en';
+      document.documentElement.setAttribute('lang', savedLang);
+      document.documentElement.setAttribute('dir', savedLang === 'ar' ? 'rtl' : 'ltr');
+    })();
+  </script>
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<div class="app-wrapper">
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar" id="sidebar">
+    <!-- Logo & University Brand -->
+    <a href="{{ url_for('dashboard.index') }}" class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="UniDocs" width="32" height="32" />
+      </div>
+      <div class="sidebar-logo-text">
+        <span class="brand-name" data-en="UniDocs Automation" data-ar="نظام أتمتة الوثائق">UniDocs Automation</span>
+        <span class="brand-sub" data-en="Intelligent Admin System" data-ar="النظام الإداري الذكي">Intelligent Admin System</span>
+      </div>
+    </a>
+
+    <!-- Nav Menu -->
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title" data-en="Main Menu" data-ar="القائمة الرئيسية">Main Menu</div>
+      
+      <a href="{{ url_for('dashboard.index') }}" class="nav-item {% if request.blueprint == 'dashboard' %}active{% endif %}">
+        <i class="bi bi-grid-1x2-fill nav-icon"></i>
+        <span class="nav-label" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</span>
+      </a>
+
+      <a href="{{ url_for('documents.inbox') }}" class="nav-item {% if request.endpoint == 'documents.inbox' %}active{% endif %}">
+        <i class="bi bi-inbox-fill nav-icon"></i>
+        <span class="nav-label" data-en="Inbox" data-ar="صندوق الوارد">Inbox</span>
+      </a>
+
+      <a href="{{ url_for('documents.upload') }}" class="nav-item {% if request.blueprint == 'documents' and request.endpoint == 'documents.upload' %}active{% endif %}">
+        <i class="bi bi-cloud-arrow-up-fill nav-icon"></i>
+        <span class="nav-label" data-en="Upload & Extract" data-ar="رفع واستخراج">Upload & Extract</span>
+      </a>
+
+      <a href="{{ url_for('generation.index') }}" class="nav-item {% if request.blueprint == 'generation' %}active{% endif %}">
+        <i class="bi bi-magic nav-icon"></i>
+        <span class="nav-label" data-en="Generate Document" data-ar="توليد الوثائق">Generate Document</span>
+      </a>
+
+      <a href="{{ url_for('workflow.kanban') }}" class="nav-item {% if request.blueprint == 'workflow' %}active{% endif %}">
+        <i class="bi bi-kanban-fill nav-icon"></i>
+        <span class="nav-label" data-en="Workflow & Tracking" data-ar="سير العمل والمتابعة">Workflow & Tracking</span>
+      </a>
+
+      <a href="{{ url_for('archive.index') }}" class="nav-item {% if request.blueprint == 'archive' %}active{% endif %}">
+        <i class="bi bi-archive-fill nav-icon"></i>
+        <span class="nav-label" data-en="Archive & Search" data-ar="الأرشيف والبحث">Archive & Search</span>
+      </a>
+
+      {% if current_user.is_authenticated and current_user.is_admin() %}
+      <div class="sidebar-section-title" data-en="Administration" data-ar="الإدارة">Administration</div>
+      <a href="{{ url_for('auth.users') }}" class="nav-item {% if request.endpoint == 'auth.users' %}active{% endif %}">
+        <i class="bi bi-people-fill nav-icon"></i>
+        <span class="nav-label" data-en="User Management" data-ar="إدارة المستخدمين">User Management</span>
+      </a>
+      <a href="{{ url_for('dashboard.report') }}" class="nav-item {% if request.endpoint == 'dashboard.report' %}active{% endif %}">
+        <i class="bi bi-file-earmark-bar-graph-fill nav-icon"></i>
+        <span class="nav-label" data-en="Statistical Reports" data-ar="التقارير الإحصائية">Statistical Reports</span>
+      </a>
+      {% if current_user.is_super_admin() %}
+      <a href="{{ url_for('auth.audit') }}" class="nav-item {% if request.endpoint == 'auth.audit' %}active{% endif %}">
+        <i class="bi bi-shield-lock-fill nav-icon"></i>
+        <span class="nav-label" data-en="Admin Audit Log" data-ar="سجل تدقيق الأدمن">Admin Audit Log</span>
+      </a>
+      {% endif %}
+      {% endif %}
+    </nav>
+
+    <!-- Sidebar Footer / User Quick Info -->
+    {% if current_user.is_authenticated %}
+    <div class="sidebar-footer">
+      <div class="user-avatar-badge">
+        {% if current_user.profile_image %}
+          <img src="{{ url_for('uploaded_file', filename=current_user.profile_image) }}" alt="{{ current_user.username }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;" />
+        {% else %}
+          {{ current_user.username[0]|upper }}
+        {% endif %}
+      </div>
+      <div class="user-info-text">
+        <div class="user-name">{{ current_user.username }}</div>
+        <div class="user-role">{{ 'Super Admin' if current_user.is_super_admin() else current_user.role|capitalize }} &bull; {{ current_user.department or 'Computer Engineering - Al-Nahrain University' }}</div>
+      </div>
+    </div>
+    {% endif %}
+  </aside>
+
+  <!-- MAIN VIEWPORT -->
+  <div class="main-viewport">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="btn-icon" id="sidebar-toggle" title="Toggle Sidebar" aria-label="Toggle Sidebar">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <button type="button" class="btn-icon d-md-none" id="mobile-sidebar-toggle" title="Menu" aria-label="Open Menu">
+          <i class="bi bi-layout-sidebar-inset fs-5"></i>
+        </button>
+        <div class="page-breadcrumb">
+          {% block breadcrumb %}
+          <span class="breadcrumb-item active" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</span>
+          {% endblock %}
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Global Search Bar -->
+        <form action="{{ url_for('archive.index') }}" method="GET" class="topbar-search-form d-none d-sm-block">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" name="q" class="topbar-search-input" placeholder="Search documents, IDs, subjects..." data-en-placeholder="Search documents, IDs, subjects..." data-ar-placeholder="ابحث في الوثائق، الأرقام، المواضيع..." />
+        </form>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button type="button" class="btn-icon" id="theme-toggle" onclick="toggleTheme()" title="Switch Theme" aria-label="Toggle Dark/Light Mode">
+          <i class="bi bi-moon-stars-fill"></i>
+        </button>
+
+        <!-- Language / Direction (LTR/RTL) Toggle -->
+        <button type="button" class="btn-icon lang-toggle-btn" id="lang-toggle" onclick="toggleLanguage()" title="Switch Language / RTL" aria-label="Toggle Arabic/English">
+          <span class="lang-text" id="lang-code">عربي</span>
+        </button>
+
+        <!-- Notifications Bell -->
+        <div class="dropdown-wrapper">
+          <button type="button" class="btn-icon position-relative" data-dropdown="notifications-menu" title="Notifications" aria-label="Notifications">
+            <i class="bi bi-bell-fill"></i>
+            <span class="notification-dot"></span>
+          </button>
+          <div class="dropdown-menu-custom" id="notifications-menu">
+            <div class="dropdown-header">
+              <span data-en="Notifications" data-ar="التنبيهات">Notifications</span>
+              <span class="badge badge-primary">Active</span>
+            </div>
+            <div class="notification-item">
+              <i class="bi bi-info-circle text-primary"></i>
+              <div>
+                <div class="notif-title" data-en="System Initialized" data-ar="تم تهيئة النظام">System Initialized</div>
+                <div class="notif-time">Phase 1 Online</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Profile Dropdown -->
+        {% if current_user.is_authenticated %}
+        <div class="dropdown-wrapper">
+          <button type="button" class="user-avatar-btn" data-dropdown="user-menu" aria-label="User Account Menu">
+            <span class="avatar-letter">
+              {% if current_user.profile_image %}
+                <img src="{{ url_for('uploaded_file', filename=current_user.profile_image) }}" alt="{{ current_user.username }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;" />
+              {% else %}
+                {{ current_user.username[0]|upper }}
+              {% endif %}
+            </span>
+            <i class="bi bi-chevron-down avatar-caret"></i>
+          </button>
+          <div class="dropdown-menu-custom dropdown-menu-right" id="user-menu">
+            <div class="user-dropdown-header">
+              <strong>{{ current_user.username }}</strong>
+              <small class="text-muted d-block">{{ current_user.email }}</small>
+              <div class="mt-1">
+                <span class="badge badge-info">{{ 'SUPER ADMIN' if current_user.is_super_admin() else current_user.role|upper }}</span>
+                <span class="badge badge-secondary">{{ current_user.department or 'Computer Engineering - Al-Nahrain University' }}</span>
+              </div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <a href="{{ url_for('dashboard.index') }}" class="dropdown-item-custom">
+              <i class="bi bi-speedometer2"></i>
+              <span data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</span>
+            </a>
+            <a href="{{ url_for('auth.settings') }}" class="dropdown-item-custom">
+              <i class="bi bi-gear"></i>
+              <span data-en="Settings" data-ar="الإعدادات">Settings</span>
+            </a>
+            <a href="{{ url_for('auth.logout') }}" class="dropdown-item-custom text-danger">
+              <i class="bi bi-box-arrow-right"></i>
+              <span data-en="Sign Out" data-ar="تسجيل الخروج">Sign Out</span>
+            </a>
+          </div>
+        </div>
+        {% else %}
+        <a href="{{ url_for('auth.login') }}" class="btn btn-sm btn-primary">
+          <i class="bi bi-box-arrow-in-right me-1"></i>
+          <span data-en="Sign In" data-ar="تسجيل الدخول">Sign In</span>
+        </a>
+        {% endif %}
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="content-container">
+      <!-- Flash Messages Container -->
+      <div id="toast-container" class="toast-container"></div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash-data-holder" data-flash data-message="{{ message }}" data-category="{{ category }}" style="display:none;"></div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <div class="container-fluid d-flex flex-wrap justify-content-between align-items-center py-2 px-4">
+        <span class="text-muted text-sm">&copy; 2026 University Administrative Document Automation System</span>
+        <span class="text-muted text-xs">Powered by Flask &bull; Scikit-Learn &bull; MySQL &bull; PyMuPDF</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+  // Language & Direction switcher
+  function applyLanguage(lang) {
+    const root = document.documentElement;
+    root.setAttribute('lang', lang);
+    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    localStorage.setItem('uni-doc-lang', lang);
+
+    // Update label
+    const langCode = document.getElementById('lang-code');
+    if (langCode) {
+      langCode.textContent = lang === 'ar' ? 'EN' : 'عربي';
+    }
+
+    // Toggle bilingual text elements
+    document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+      el.textContent = lang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    });
+
+    // Toggle placeholders
+    document.querySelectorAll('[data-en-placeholder][data-ar-placeholder]').forEach(el => {
+      el.placeholder = lang === 'ar' ? el.getAttribute('data-ar-placeholder') : el.getAttribute('data-en-placeholder');
+    });
+  }
+
+  function toggleLanguage() {
+    const currentLang = localStorage.getItem('uni-doc-lang') || 'en';
+    applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+  }
+
+  // Initialize language on DOM ready
+  document.addEventListener('DOMContentLoaded', function() {
+    const savedLang = localStorage.getItem('uni-doc-lang') || 'en';
+    applyLanguage(savedLang);
+  });
+</script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>
+

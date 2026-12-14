@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}{{ doc.title }} — UniDocs{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Dashboard</a></span>
+<span class="breadcrumb-item"><a href="{{ url_for('documents.index') }}">Documents</a></span>
+<span class="breadcrumb-item active">{{ doc.title }}</span>
+{% endblock %}
+
+{% block content %}
+<div class="document-view-container">
+  <!-- Page Header -->
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <span class="badge badge-primary">{{ doc.category.name if doc.category else 'General' }}</span>
+        {% if doc.status == 'Approved' %}
+          <span class="status-badge status-approved">{{ doc.status }}</span>
+        {% elif doc.status == 'Pending' %}
+          <span class="status-badge status-pending">{{ doc.status }}</span>
+        {% elif doc.status == 'Under Review' %}
+          <span class="status-badge status-review">{{ doc.status }}</span>
+        {% elif doc.status == 'Rejected' %}
+          <span class="status-badge status-rejected">{{ doc.status }}</span>
+        {% else %}
+          <span class="status-badge status-pending">{{ doc.status }}</span>
+        {% endif %}
+      </div>
+      <h2 class="page-title">{{ doc.title }}</h2>
+      <p class="text-muted text-sm mb-0">
+        <code>{{ doc.document_number or ('DOC-' ~ doc.id) }}</code> &bull;
+        <span data-en="Uploaded on" data-ar="تم الرفع في">Uploaded on</span> {{ doc.created_at.strftime('%Y-%m-%d %H:%M') if doc.created_at else '' }} &bull;
+        <span data-en="By" data-ar="بواسطة">By</span> {{ doc.uploader.username if doc.uploader else 'System' }}
+      </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-2 mt-sm-0">
+      <a href="{{ url_for('documents.index') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left me-1"></i>
+        <span data-en="Back" data-ar="العودة">Back</span>
+      </a>
+
+      <!-- Verify / Edit button -->
+      <a href="{{ url_for('documents.verify', doc_id=doc.id) }}" class="btn btn-outline-primary">
+        <i class="bi bi-pencil-square me-1"></i>
+        <span data-en="Verify / Edit" data-ar="مراجعة وتعديل">Verify / Edit</span>
+      </a>
+
+      <!-- Download original file -->
+      <a href="{{ url_for('documents.download', doc_id=doc.id) }}" class="btn btn-primary">
+        <i class="bi bi-download me-1"></i>
+        <span data-en="Download File" data-ar="تنزيل الملف">Download File</span>
+      </a>
+
+      {% if current_user.is_admin() %}
+      <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#assignModal">
+        <i class="bi bi-send me-1"></i>
+        <span data-en="Assign to User" data-ar="إرسال إلى موظف">Assign to User</span>
+      </button>
+
+      <form method="POST" action="{{ url_for('documents.delete', doc_id=doc.id) }}" onsubmit="return confirm('Are you sure you want to permanently delete this document?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <button type="submit" class="btn btn-outline-danger">
+          <i class="bi bi-trash me-1"></i>
+          <span data-en="Delete" data-ar="حذف">Delete</span>
+        </button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Left Column: Metadata & Details -->
+    <div class="col-lg-7">
+      <div class="card p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+          <h5 class="card-title mb-0" data-en="Document Metadata" data-ar="البيانات الوصفية للوثيقة">Document Metadata</h5>
+          <span class="badge badge-secondary text-xs">{{ doc.department or 'Computer Engineering - Al-Nahrain University' }}</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <span class="text-xs text-muted text-uppercase fw-bold d-block" data-en="Sender / Issuer" data-ar="المرسل">Sender / Issuer</span>
+            <span class="fw-semibold">{{ doc.sender or '—' }}</span>
+          </div>
+          <div class="col-sm-6">
+            <span class="text-xs text-muted text-uppercase fw-bold d-block" data-en="Recipient" data-ar="المستقبل">Recipient</span>
+            <span class="fw-semibold">{{ doc.recipient or '—' }}</span>
+          </div>
+          <div class="col-sm-6">
+            <span class="text-xs text-muted text-uppercase fw-bold d-block" data-en="Department" data-ar="القسم">Department</span>
+            <span class="fw-semibold">{{ doc.department or '—' }}</span>
+          </div>
+          <div class="col-sm-6">
+            <span class="text-xs text-muted text-uppercase fw-bold d-block" data-en="Document Date" data-ar="تاريخ الوثيقة">Document Date</span>
+            <span class="fw-semibold">{{ doc.document_date or (doc.created_at.strftime('%Y-%m-%d') if doc.created_at else '—') }}</span>
+          </div>
+          <div class="col-12">
+            <span class="text-xs text-muted text-uppercase fw-bold d-block" data-en="Subject / Summary" data-ar="الموضوع / الملخص">Subject / Summary</span>
+            <p class="mb-0 text-sm">{{ doc.subject or 'No subject summary provided.' }}</p>
+          </div>
+          {% if doc.keywords %}
+          <div class="col-12">
+            <span class="text-xs text-muted text-uppercase fw-bold d-block mb-1" data-en="Keywords" data-ar="الكلمات المفتاحية">Keywords</span>
+            <div class="d-flex flex-wrap gap-1">
+              {% for kw in doc.keywords.split(',') %}
+                <span class="badge badge-secondary text-xs">{{ kw.strip() }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Extracted Text preview -->
+      <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-file-earmark-text-fill text-brand"></i>
+            <h5 class="card-title mb-0" data-en="Extracted Document Content" data-ar="محتوى الوثيقة المستخرج">Extracted Document Content</h5>
+          </div>
+          <button type="button" class="btn btn-xs btn-outline-secondary" onclick="copyContent()" title="Copy text">
+            <i class="bi bi-clipboard me-1"></i><span id="copyViewBtn">Copy Text</span>
+          </button>
+        </div>
+        <div class="extracted-text-box p-3 bg-tertiary rounded text-sm font-monospace" id="docTextLayer" style="max-height: 420px; overflow-y: auto; white-space: pre-wrap; line-height: 1.6;">
+          {{ doc.extracted_text or 'No extracted text available for this record.' }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Audit History & Assignment -->
+    <div class="col-lg-5">
+      <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+          <h5 class="card-title mb-0" data-en="Audit History &amp; Actions" data-ar="سجل تدقيق وتتبع الوثيقة">Audit History &amp; Actions</h5>
+          <span class="badge badge-primary">{{ history|length }} entries</span>
+        </div>
+        <div class="timeline-wrapper">
+          {% if history %}
+            <ul class="timeline list-unstyled mb-0">
+              {% for h in history %}
+              <li class="timeline-item mb-3 pb-3 border-bottom">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="badge badge-info text-xs">{{ h.action|capitalize }}</span>
+                  <small class="text-muted text-xs">{{ h.timestamp.strftime('%Y-%m-%d %H:%M') if h.timestamp else '' }}</small>
+                </div>
+                <div class="text-sm fw-medium">{{ h.details or '' }}</div>
+                <small class="text-muted">{{ h.actor.username if h.actor else 'System' }}</small>
+              </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <div class="text-center py-4 text-muted text-sm">
+              <span data-en="No audit events logged yet." data-ar="لا توجد أحداث مسجلة بعد.">No audit events logged yet.</span>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ASSIGN TO USER MODAL -->
+<div class="modal fade" id="assignModal" tabindex="-1" aria-labelledby="assignModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="assignModalLabel" data-en="Assign Document to User" data-ar="إرسال الوثيقة إلى موظف">Assign Document to User</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="POST" action="{{ url_for('documents.assign', doc_id=doc.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <div class="modal-body text-start">
+          <p class="text-sm text-muted mb-3">
+            <span data-en="Select the user in your department to receive this document." data-ar="اختر المستخدم في قسمك لاستلام هذه الوثيقة.">Select the user in your department to receive this document.</span>
+          </p>
+          <label class="form-label" data-en="Assigned User" data-ar="المستخدم المكلف">Assigned User</label>
+          <select name="assigned_user_id" class="form-select" required>
+            <option value="" disabled selected>— Select User —</option>
+            {% for u in assignable_users %}
+            <option value="{{ u.id }}">{{ u.full_name or u.username }} (@{{ u.username }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+          <button type="submit" class="btn btn-primary" data-en="Assign" data-ar="إرسال">Assign</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function copyContent() {
+    const el = document.getElementById('docTextLayer');
+    if (!el) return;
+    navigator.clipboard.writeText(el.innerText).then(function() {
+      const btn = document.getElementById('copyViewBtn');
+      if (btn) {
+        btn.textContent = 'Copied!';
+        setTimeout(function() { btn.textContent = 'Copy Text'; }, 2000);
+      }
+    });
+  }
+
+  // Native modal fallback so the assign modal always opens and closes smoothly
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('[data-bs-toggle="modal"]').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('data-bs-target');
+        const modal = document.querySelector(targetId);
+        if (modal) {
+          modal.classList.add('show');
+          modal.style.display = 'block';
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-bs-dismiss="modal"]').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        const modal = this.closest('.modal');
+        if (modal) {
+          modal.classList.remove('show');
+          modal.style.display = 'none';
+        }
+      });
+    });
+
+    document.querySelectorAll('.modal').forEach(function(modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          modal.classList.remove('show');
+          modal.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+INVOICE
+Global Education Publishers
+VAT Registration No: 123279441
+
+Invoice No: FIN-907/2024
+Invoice Date: 01/07/2024
+Due Date: 2024-07-06
+
+BILL TO:
+Department of Biology
+Al-Rashid University
+Medina
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Textbooks (bulk)                    4      $184         $736
+Laboratory Chemicals                16     $1,277       $20,432
+Printer Cartridges                  11     $1,670       $18,370
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $39,538.00
+                                              VAT (15%): $5,930.70
+                                              TOTAL:     $45,468.70
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 22 days
+Bank: Al-Rajhi Bank
+Account No: 8403360560
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-907/2024 in all payment correspondence.
+
+Authorized by: Tariq Al-Shehri
+Date: 01/07/2024

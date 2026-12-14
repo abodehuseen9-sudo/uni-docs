@@ -1,0 +1,31 @@
+SENIOR DESIGN CAPSTONE PROJECT PROPOSAL
+Al-Rashid University
+Faculty of Engineering & Information Technology
+Department: Department of Biology
+
+Document Ref: ACD-554/2025
+Submission Date: 28/06/2025
+
+Student Investigator: Sana Al-Otaibi (ID: U618970)
+Academic Degree: Bachelor of Arts
+Academic Advisor: Prof. Majed Al-Subaie
+
+Project Title:
+Intelligent Document Extraction and Natural Language Processing for University Administration
+
+Abstract:
+This academic capstone proposal establishes the technical and experimental objectives for 
+the senior engineering design project. Under academic supervision, the candidate will design 
+an end-to-end software platform incorporating document intelligence, optical character recognition, 
+and machine learning classification algorithms.
+
+Evaluation & Academic Grading Criteria:
+- Problem definition and technical feasibility: 25%
+- Software design, database architecture, and implementation: 35%
+- Experimental evaluation, precision-recall analysis, and validation: 20%
+- Final project documentation, presentation, and academic defense: 20%
+
+Certified by Academic Examination Committee:
+Faculty Advisor: Prof. Majed Al-Subaie
+Department Chair: Bilal Al-Mansouri
+Date: 28/06/2025

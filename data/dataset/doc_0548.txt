@@ -1,0 +1,36 @@
+INVOICE
+Arabian Maintenance Services
+VAT Registration No: 976450587
+
+Invoice No: FIN-251/2025
+Invoice Date: 2024-08-12
+Due Date: 13/12/2023
+
+BILL TO:
+College of Arts and Humanities
+Al-Rashid University
+Tabuk
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Projector Unit                      15     $3,742       $56,130
+Lab Equipment                       2      $2,863       $5,726
+Lab Equipment                       20     $2,848       $56,960
+Lab Equipment                       19     $1,192       $22,648
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $141,464.00
+                                              VAT (15%): $21,219.60
+                                              TOTAL:     $162,683.60
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 43 days
+Bank: National Commercial Bank
+Account No: 3336448202
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-251/2025 in all payment correspondence.
+
+Authorized by: Dina Al-Shehri
+Date: 2024-08-12

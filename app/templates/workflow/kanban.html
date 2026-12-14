@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Workflow Kanban — UniDocs{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Dashboard</a></span>
+<span class="breadcrumb-item active" data-en="Workflow Kanban" data-ar="لوحة كانبان الإدارية">Workflow Kanban</span>
+{% endblock %}
+
+{% block content %}
+<div class="kanban-page-container">
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="page-title" data-en="Document Workflow Tracking" data-ar="متابعة مسار الوثائق">Document Workflow Tracking</h2>
+      <p class="page-subtitle text-muted" data-en="Interactive drag-and-drop board: Pending, Under Review, Approved, and Rejected stages." data-ar="لوحة كانبان تفاعلية بالسحب والإفلات لمراحل الاعتماد: معلقة، قيد المراجعة، معتمدة، ومرفوضة.">
+        Interactive drag-and-drop board: Pending, Under Review, Approved, and Rejected stages.
+      </p>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="{{ url_for('workflow.index') }}" class="btn btn-secondary">
+        <i class="bi bi-list-ul me-1"></i>
+        <span data-en="List View" data-ar="عرض القائمة">List View</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="kanban-board-wrapper">
+    <div class="row g-3">
+      {% for status, docs in columns.items() %}
+      <div class="col-12 col-md-6 col-xl-3">
+        <div class="kanban-column card h-100 shadow-sm">
+          <div class="kanban-column-header d-flex justify-content-between align-items-center p-3 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              {% if status == 'Pending' %}
+                <span class="status-indicator status-pending"></span>
+              {% elif status == 'Under Review' %}
+                <span class="status-indicator status-review"></span>
+              {% elif status == 'Approved' %}
+                <span class="status-indicator status-approved"></span>
+              {% else %}
+                <span class="status-indicator status-rejected"></span>
+              {% endif %}
+              <h6 class="mb-0 fw-bold">{{ status }}</h6>
+            </div>
+            <span class="badge badge-secondary column-count" id="count-{{ status|replace(' ', '-') }}">{{ docs|length }}</span>
+          </div>
+
+          <div class="kanban-cards-container p-3 d-flex flex-column gap-2"
+               data-target-status="{{ status }}"
+               style="min-height: 480px; transition: background-color 0.2s ease;">
+            {% for doc in docs %}
+            <div class="kanban-card card p-3 shadow-xs"
+                 draggable="true"
+                 data-doc-id="{{ doc.id }}"
+                 data-current-status="{{ status }}"
+                 style="cursor: grab; user-select: none;">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge badge-light text-xs">{{ doc.category.name if doc.category else 'General' }}</span>
+                <small class="text-muted text-xs">{{ doc.created_at.strftime('%m/%d') if doc.created_at else '' }}</small>
+              </div>
+              <h6 class="text-sm fw-semibold mb-1 text-truncate" title="{{ doc.title }}">{{ doc.title }}</h6>
+              <div class="text-xs text-muted mb-2">{{ doc.department or 'Computer Engineering - Al-Nahrain University' }}</div>
+              <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top">
+                <small class="text-xs text-muted">#{{ doc.document_number or ('DOC-' ~ doc.id) }}</small>
+                <a href="{{ url_for('documents.view', doc_id=doc.id) }}" class="btn btn-xs btn-outline-secondary">View</a>
+              </div>
+            </div>
+            {% endfor %}
+            <div class="empty-placeholder text-center py-4 text-muted text-xs {% if docs %}d-none{% endif %}">
+              <span data-en="Drop documents here" data-ar="أفلت الوثائق هنا">Drop documents here</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  let draggedCard = null;
+  const cards = document.querySelectorAll('.kanban-card');
+  const dropzones = document.querySelectorAll('.kanban-cards-container');
+
+  cards.forEach(card => {
+    card.addEventListener('dragstart', function(e) {
+      draggedCard = this;
+      this.classList.add('opacity-50');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', this.getAttribute('data-doc-id'));
+    });
+
+    card.addEventListener('dragend', function() {
+      this.classList.remove('opacity-50');
+      draggedCard = null;
+      dropzones.forEach(dz => dz.style.backgroundColor = '');
+    });
+  });
+
+  dropzones.forEach(zone => {
+    zone.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      this.style.backgroundColor = 'var(--bg-tertiary)';
+    });
+
+    zone.addEventListener('dragleave', function() {
+      this.style.backgroundColor = '';
+    });
+
+    zone.addEventListener('drop', function(e) {
+      e.preventDefault();
+      this.style.backgroundColor = '';
+
+      if (!draggedCard) return;
+
+      const docId = draggedCard.getAttribute('data-doc-id');
+      const currentStatus = draggedCard.getAttribute('data-current-status');
+      const targetStatus = this.getAttribute('data-target-status');
+
+      if (currentStatus === targetStatus) return;
+
+      // CSRF token
+      const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+      const csrfToken = csrfMeta ? csrfMeta.getAttribute('content') : '';
+
+      // API request to update document workflow status
+      fetch('/workflow/api/update-status', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': csrfToken,
+        },
+        body: JSON.stringify({
+          doc_id: parseInt(docId),
+          new_status: targetStatus
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          // Move card in DOM
+          const oldZone = draggedCard.closest('.kanban-cards-container');
+          zone.insertBefore(draggedCard, zone.querySelector('.empty-placeholder'));
+          draggedCard.setAttribute('data-current-status', targetStatus);
+
+          // Update column counters
+          updateCounts();
+
+          // Show floating toast
+          if (window.showToast) {
+            window.showToast(data.message, 'success');
+          }
+        } else {
+          alert(data.error || 'Failed to update document status');
+        }
+      })
+      .catch(err => {
+        console.error('Error updating status:', err);
+        alert('An error occurred while updating status.');
+      });
+    });
+  });
+
+  function updateCounts() {
+    dropzones.forEach(zone => {
+      const status = zone.getAttribute('data-target-status');
+      const cardCount = zone.querySelectorAll('.kanban-card').length;
+      const countBadge = document.getElementById('count-' + status.replace(/\s+/g, '-'));
+      if (countBadge) {
+        countBadge.textContent = cardCount;
+      }
+      const placeholder = zone.querySelector('.empty-placeholder');
+      if (placeholder) {
+        if (cardCount === 0) {
+          placeholder.classList.remove('d-none');
+        } else {
+          placeholder.classList.add('d-none');
+        }
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

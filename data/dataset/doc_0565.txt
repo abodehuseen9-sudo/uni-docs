@@ -1,0 +1,36 @@
+INVOICE
+SafeNet IT Systems
+VAT Registration No: 750670105
+
+Invoice No: FIN-917/2024
+Invoice Date: 11/09/2025
+Due Date: 2023-05-04
+
+BILL TO:
+Department of Biology
+Al-Rashid University
+Tabuk
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Lab Equipment                       16     $3,121       $49,936
+Textbooks (bulk)                    13     $4,017       $52,221
+Printer Cartridges                  19     $3,810       $72,390
+Projector Unit                      5      $2,136       $10,680
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $185,227.00
+                                              VAT (15%): $27,784.05
+                                              TOTAL:     $213,011.05
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 15 days
+Bank: National Commercial Bank
+Account No: 9306990739
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-917/2024 in all payment correspondence.
+
+Authorized by: Huda Al-Enezi
+Date: 11/09/2025

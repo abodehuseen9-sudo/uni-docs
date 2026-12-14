@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-145/2023
+Date: 2023-06-27
+Department: College of Arts and Humanities
+Vendor: PrimeEquip Laboratory Supplies
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Software License               5      $1,778       $8,890
+Office Furniture               7      $183         $1,281
+Books & Journals               7      $3,189       $22,323
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $32,494
+
+Payment Terms: Net 30 days
+Authorized Budget: 2023 Departmental Fund
+Fund Source: Capital Budget
+
+This purchase order is valid for 83 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-145/2023.
+
+Prepared by: Lina Al-Mutairi
+Approved by: Yousef Al-Khalidi
+Finance Department, Al-Rashid University
+Date: 2023-06-27

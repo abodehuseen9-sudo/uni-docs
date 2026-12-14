@@ -1,0 +1,36 @@
+DEPARTMENTAL BUDGET REPORT
+Al-Rashid University
+Finance Department
+
+Report No: FIN-643/2023
+Department: Department of Architecture
+Fiscal Year: 2024
+Reporting Period: Q3 2024
+Date of Report: 09/07/2024
+
+BUDGET SUMMARY:
+──────────────────────────────────────────────────
+Allocated Budget:          $470,684.00
+Total Expenditures:        $431,152.00
+Remaining Balance:         $39,532.00
+Utilization Rate:          91.6%
+──────────────────────────────────────────────────
+
+EXPENDITURE BREAKDOWN:
+  Personnel Costs:         $237,133
+  Equipment & Supplies:    $86,230
+  Travel & Conferences:    $43,115
+  Research Activities:     $43,115
+  Miscellaneous:           $21,557
+──────────────────────────────────────────────────
+Total:                     $431,152
+
+NOTES:
+The Department of Architecture has maintained expenditures within the approved budget for this period. 
+The department is approaching budget limits and should exercise caution in further spending.
+All expenditures have been verified against original invoices and purchase orders.
+
+Prepared by: Nour Al-Ghamdi
+Reviewed by: Ahmad Al-Ghamdi
+Finance Department, Al-Rashid University
+Date: 09/07/2024

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>Staff Registration Request — UniDocs Automation</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}" />
+
+  <!-- Google Fonts: Inter + IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 Utilities + Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-utilities.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Design System & Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/design-system.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+
+  <script>
+    (function() {
+      let savedTheme = localStorage.getItem('uni-doc-theme');
+      if (savedTheme !== 'dark' && savedTheme !== 'light') {
+        savedTheme = 'dark';
+        localStorage.setItem('uni-doc-theme', 'dark');
+      }
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      const savedLang = localStorage.getItem('uni-doc-lang') || 'en';
+      document.documentElement.setAttribute('lang', savedLang);
+      document.documentElement.setAttribute('dir', savedLang === 'ar' ? 'rtl' : 'ltr');
+    })();
+  </script>
+</head>
+<body class="login-body">
+
+<div class="login-split-container">
+  <!-- LEFT BRANDING PANEL -->
+  <div class="login-brand-panel">
+    <div class="brand-panel-content">
+      <div class="brand-header">
+        <div class="brand-logo-wrap">
+          <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo" width="48" height="48" />
+        </div>
+        <div class="brand-titles">
+          <h1 class="brand-title">UniDocs Automation</h1>
+          <p class="brand-subtitle" data-en="Institutional Document Intelligence Platform" data-ar="منصة ذكاء الوثائق المؤسسية">Institutional Document Intelligence Platform</p>
+        </div>
+      </div>
+
+      <div class="brand-features">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="bi bi-shield-lock-fill"></i>
+          </div>
+          <div class="feature-text">
+            <h4 data-en="Role-Based Security" data-ar="أمان مبني على الأدوار">Role-Based Security</h4>
+            <p data-en="All incoming accounts are verified by university administrators before document system access is authorized." data-ar="تتم مراجعة كافة الحسابات واعتمادها من قبل مسؤولي النظام قبل منح صلاحية الوصول.">All incoming accounts are verified by university administrators before document system access is authorized.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="bi bi-diagram-3-fill"></i>
+          </div>
+          <div class="feature-text">
+            <h4 data-en="Departmental Scoping" data-ar="نطاقات الأقسام الإدارية">Departmental Scoping</h4>
+            <p data-en="Access to administrative memos, official letters, and confidential requests is segregated by academic department." data-ar="يتم تقييد الوصول للمراسلات والطلبات الإدارية وفقاً للأقسام والكليات المعنية.">Access to administrative memos, official letters, and confidential requests is segregated by academic department.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="bi bi-journal-check"></i>
+          </div>
+          <div class="feature-text">
+            <h4 data-en="Audit Accountability" data-ar="مسؤولية التدقيق والمتابعة">Audit Accountability</h4>
+            <p data-en="Every classification, metadata edit, and workflow movement is permanently logged with user attribution." data-ar="تسجيل غير قابل للتعديل لجميع العمليات والاعتمادات الإدارية مع توثيق هوية المستخدم.">Every classification, metadata edit, and workflow movement is permanently logged with user attribution.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-footer-note">
+        <span data-en="University Administrative Document System &bull; Registration Gateway" data-ar="نظام الوثائق الإدارية الجامعية &bull; بوابة التسجيل">University Administrative Document System &bull; Registration Gateway</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIGN-UP FORM PANEL -->
+  <div class="login-form-panel">
+    <div class="login-panel-top-controls">
+      <button type="button" class="btn-icon" id="theme-toggle" onclick="toggleTheme()" title="Switch Theme">
+        <i class="bi bi-moon-stars-fill"></i>
+      </button>
+      <button type="button" class="btn-icon lang-toggle-btn" id="lang-toggle" onclick="toggleLanguage()" title="Switch Language">
+        <span id="lang-code">عربي</span>
+      </button>
+    </div>
+
+    <div class="login-box" style="max-width: 460px;">
+      <div class="login-header">
+        <div class="badge badge-warning mb-2" data-en="Staff Verification Required" data-ar="يتطلب اعتماد الإدارة">Staff Verification Required</div>
+        <h2 class="login-title" data-en="Request Staff Account" data-ar="طلب تسجيل حساب موظف">Request Staff Account</h2>
+        <p class="login-desc" data-en="Submit your university details. Once approved by an administrator, your access will be activated." data-ar="أدخل بياناتك الجامعية. سيتم تفعيل حسابك فور مراجعته واعتماده من قبل الإدارة.">
+          Submit your university details. Once approved by an administrator, your access will be activated.
+        </p>
+      </div>
+
+      <!-- Flash messages -->
+      <div id="toast-container" class="toast-container"></div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category if category != 'danger' else 'danger' }} mb-3" role="alert">
+              <i class="bi bi-exclamation-circle-fill me-2"></i> {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <!-- Sign Up Form -->
+      <form method="POST" action="{{ url_for('auth.signup') }}" class="login-form" enctype="multipart/form-data" novalidate>
+        {{ form.hidden_tag() }}
+
+        <!-- Full Name -->
+        <div class="form-group mb-3">
+          <label class="form-label" for="full_name" data-en="Full Name *" data-ar="الاسم الكامل *">Full Name *</label>
+          <div class="input-icon-wrap">
+            <i class="bi bi-card-text input-icon"></i>
+            {{ form.full_name(class="form-control" + (" is-invalid" if form.full_name.errors else ""), id="full_name") }}
+          </div>
+          {% for error in form.full_name.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <!-- Username & Email Grid -->
+        <div class="row g-2 mb-3">
+          <div class="col-sm-6">
+            <label class="form-label" for="username" data-en="Username *" data-ar="اسم المستخدم *">Username *</label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-person input-icon"></i>
+              {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""), id="username") }}
+            </div>
+            {% for error in form.username.errors %}
+              <div class="invalid-feedback d-block">{{ error }}</div>
+            {% endfor %}
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="email" data-en="University Email *" data-ar="البريد الجامعي *">University Email *</label>
+            <div class="input-icon-wrap">
+              <i class="bi bi-envelope input-icon"></i>
+              {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), id="email") }}
+            </div>
+            {% for error in form.email.errors %}
+              <div class="invalid-feedback d-block">{{ error }}</div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Department -->
+        <div class="form-group mb-3">
+          <label class="form-label" for="department" data-en="Department / College *" data-ar="القسم / الكلية *">Department / College *</label>
+          <div class="input-icon-wrap">
+            <i class="bi bi-building input-icon"></i>
+            {{ form.department(class="form-select" + (" is-invalid" if form.department.errors else ""), id="department") }}
+          </div>
+          {% for error in form.department.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <!-- Password -->
+        <div class="form-group mb-2">
+          <label class="form-label" for="signup-password" data-en="Password *" data-ar="كلمة المرور *">Password *</label>
+          <div class="input-icon-wrap">
+            <i class="bi bi-lock input-icon"></i>
+            {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else "")) }}
+          </div>
+          {% for error in form.password.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+
+          <!-- Password strength meter -->
+          <div class="password-strength-container">
+            <div class="password-strength-bars">
+              <div class="password-strength-seg" id="p-bar-1"></div>
+              <div class="password-strength-seg" id="p-bar-2"></div>
+              <div class="password-strength-seg" id="p-bar-3"></div>
+              <div class="password-strength-seg" id="p-bar-4"></div>
+            </div>
+            <div class="password-strength-label">
+              <span id="strength-text" data-en="Password rules: min 8 chars, 1 uppercase, 1 lowercase, 1 digit/symbol" data-ar="شروط كلمة المرور: 8 أحرف، حرف كبير، حرف صغير، رقم أو رمز">
+                Password rules: min 8 chars, 1 uppercase, 1 lowercase, 1 digit/symbol
+              </span>
+              <span id="strength-score" class="fw-bold"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group mb-4">
+          <label class="form-label" for="confirm_password" data-en="Confirm Password *" data-ar="تأكيد كلمة المرور *">Confirm Password *</label>
+          <div class="input-icon-wrap">
+            <i class="bi bi-lock-fill input-icon"></i>
+            {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""), id="confirm_password") }}
+          </div>
+          {% for error in form.confirm_password.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <!-- Profile Image -->
+        <div class="form-group mb-4">
+          <label class="form-label" for="profile_image" data-en="Profile Image" data-ar="الصورة الشخصية">Profile Image</label>
+          {{ form.profile_image(class="form-control" + (" is-invalid" if form.profile_image.errors else ""), id="profile_image") }}
+          {% for error in form.profile_image.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <!-- Security Question (Anti-Bot) -->
+        <div class="form-group mb-4">
+          <label class="form-label" for="captcha_answer" data-en="Security Question *" data-ar="سؤال التحقق *">Security Question *</label>
+          <p class="text-muted mb-2" data-en="What is {{ form.captcha_question.data }}?" data-ar="ما هو ناتج {{ form.captcha_question.data }}؟">ما هو ناتج {{ form.captcha_question.data }}؟</p>
+          <div class="input-icon-wrap">
+            <i class="bi bi-shield-check input-icon"></i>
+            {{ form.captcha_answer(class="form-control" + (" is-invalid" if form.captcha_answer.errors else ""), id="captcha_answer") }}
+          </div>
+          {% for error in form.captcha_answer.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block w-100 btn-submit" id="submit-btn">
+          <span class="btn-spinner spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+          <span class="btn-text" data-en="Create Account" data-ar="إرسال طلب التسجيل">Create Account</span>
+          <i class="bi bi-arrow-right ms-2 btn-arrow"></i>
+        </button>
+      </form>
+
+      <div class="login-footer mt-4 pt-3 border-top text-center">
+        <p class="text-sm text-muted mb-0">
+          <span data-en="Already registered?" data-ar="لديك حساب بالفعل؟">Already registered?</span>
+          <a href="{{ url_for('auth.login') }}" class="text-brand fw-semibold text-decoration-none ms-1">
+            <span data-en="Sign in to your account" data-ar="تسجيل الدخول إلى حسابك">Sign in to your account</span> &rarr;
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<script>
+  function applyLanguage(lang) {
+    const root = document.documentElement;
+    root.setAttribute('lang', lang);
+    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    localStorage.setItem('uni-doc-lang', lang);
+    const langCode = document.getElementById('lang-code');
+    if (langCode) langCode.textContent = lang === 'ar' ? 'EN' : 'عربي';
+
+    document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+      el.textContent = lang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    });
+  }
+
+  function toggleLanguage() {
+    const currentLang = localStorage.getItem('uni-doc-lang') || 'en';
+    applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const savedLang = localStorage.getItem('uni-doc-lang') || 'en';
+    applyLanguage(savedLang);
+
+    // Dynamic password strength meter
+    const passInput = document.getElementById('signup-password');
+    const bars = [
+      document.getElementById('p-bar-1'),
+      document.getElementById('p-bar-2'),
+      document.getElementById('p-bar-3'),
+      document.getElementById('p-bar-4')
+    ];
+    const scoreText = document.getElementById('strength-score');
+
+    if (passInput) {
+      passInput.addEventListener('input', function() {
+        const val = passInput.value;
+        let score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[a-z]/.test(val)) score++;
+        if (/[\d!@#$%^&*(),.?":{}|<>\-_]/.test(val)) score++;
+
+        const colors = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981'];
+        const labels = ['Weak', 'Fair', 'Good', 'Strong'];
+
+        bars.forEach((bar, index) => {
+          if (index < score) {
+            bar.style.backgroundColor = colors[score - 1];
+          } else {
+            bar.style.backgroundColor = 'transparent';
+          }
+        });
+
+        if (scoreText) {
+          scoreText.textContent = val.length ? labels[score - 1] || 'Weak' : '';
+          scoreText.style.color = colors[score - 1] || 'inherit';
+        }
+      });
+    }
+
+    const form = document.querySelector('.login-form');
+    if (form) {
+      form.addEventListener('submit', function() {
+        const btn = document.getElementById('submit-btn');
+        if (btn) {
+          const spinner = btn.querySelector('.btn-spinner');
+          const arrow = btn.querySelector('.btn-arrow');
+          if (spinner) spinner.classList.remove('d-none');
+          if (arrow) arrow.classList.add('d-none');
+        }
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
+

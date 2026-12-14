@@ -1,0 +1,40 @@
+GRADUATION PROJECT PLAN & SENIOR CAPSTONE SPECIFICATION
+Al-Rashid University
+Department of Economics
+Academic Term: Second Semester, Academic Year 2022/2023
+
+Project Document Reference: ACD-873/2023
+Date of Submission: 17/09/2023
+
+PROJECT TITLE:
+Smart University Portal with Machine Learning Administrative Workflows
+
+STUDENT INVESTIGATORS & CANDIDATES:
+Lead Student: Zaid Al-Mutairi (Student ID: U404777)
+Degree Program: Doctor of Philosophy
+Academic Standing: Final Year Senior Undergraduate
+Faculty Supervisor / Advisor: Dr. Rana Al-Hamdan
+
+1. ACADEMIC OBJECTIVES & PROJECT SCOPE
+This graduation project plan establishes the academic scope, system architecture, database modeling, 
+and machine learning pipeline implementation for Smart University Portal with Machine Learning Administrative Workflows. The work fulfills final capstone graduation 
+requirements in the Department of Economics as certified by the faculty academic curriculum committee.
+
+2. METHODOLOGY & TECHNICAL DELIVERABLES
+- Comprehensive literature review on intelligent automation and classification models.
+- Machine learning pipeline development: text preprocessing, TF-IDF feature extraction, and SVM classifiers.
+- Full-stack web application development adhering to university role-based access control and security protocols.
+- Evaluation metrics: accuracy, precision, recall, confusion matrix, and system response time benchmarks.
+- Oral defense before the department academic examination panel and final thesis submission.
+
+3. SEMESTER MILESTONES & WORK PLAN
+- Weeks 1-4: Proposal approval, literature survey, and academic requirements engineering.
+- Weeks 5-8: Dataset preparation, algorithm prototyping, and mid-term evaluation review.
+- Weeks 9-12: Full system deployment, testing, and documentation of results.
+- Weeks 13-15: Final capstone defense and submission of graduation project thesis.
+
+Academic Supervisor Approval:
+Dr. Rana Al-Hamdan, Department of Department of Economics
+Signature: ___________________________
+Dean of Academic Affairs Approval: ___________________________
+Date: 17/09/2023

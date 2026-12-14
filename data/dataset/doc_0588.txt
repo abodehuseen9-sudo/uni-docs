@@ -1,0 +1,37 @@
+INVOICE
+SafeNet IT Systems
+VAT Registration No: 203208269
+
+Invoice No: FIN-438/2023
+Invoice Date: 2023-01-06
+Due Date: 8 October 2024
+
+BILL TO:
+Department of Architecture
+Al-Rashid University
+Medina
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Research Software License           4      $2,239       $8,956
+Printer Cartridges                  20     $4,359       $87,180
+Laptop Computers                    20     $2,380       $47,600
+Lab Equipment                       3      $3,837       $11,511
+Printer Cartridges                  6      $4,267       $25,602
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $180,849.00
+                                              VAT (15%): $27,127.35
+                                              TOTAL:     $207,976.35
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 16 days
+Bank: SABB
+Account No: 8954951305
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-438/2023 in all payment correspondence.
+
+Authorized by: Sara Al-Dosari
+Date: 2023-01-06

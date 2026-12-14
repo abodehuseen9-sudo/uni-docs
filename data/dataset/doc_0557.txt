@@ -1,0 +1,36 @@
+DEPARTMENTAL BUDGET REPORT
+Al-Rashid University
+Finance Department
+
+Report No: FIN-656/2023
+Department: Department of Biology
+Fiscal Year: 2023
+Reporting Period: Q3 2023
+Date of Report: 12 December 2025
+
+BUDGET SUMMARY:
+──────────────────────────────────────────────────
+Allocated Budget:          $84,170.00
+Total Expenditures:        $21,435.00
+Remaining Balance:         $62,735.00
+Utilization Rate:          25.5%
+──────────────────────────────────────────────────
+
+EXPENDITURE BREAKDOWN:
+  Personnel Costs:         $11,789
+  Equipment & Supplies:    $4,287
+  Travel & Conferences:    $2,143
+  Research Activities:     $2,143
+  Miscellaneous:           $1,071
+──────────────────────────────────────────────────
+Total:                     $21,435
+
+NOTES:
+The Department of Biology has maintained expenditures within the approved budget for this period. 
+Budget utilization is on track.
+All expenditures have been verified against original invoices and purchase orders.
+
+Prepared by: Yousef Al-Ghamdi
+Reviewed by: Sana Al-Enezi
+Finance Department, Al-Rashid University
+Date: 12 December 2025

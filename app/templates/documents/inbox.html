@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Inbox — Documents Assigned to Me{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Dashboard</a></span>
+<span class="breadcrumb-item active" data-en="Inbox" data-ar="الوثائق الواردة إليّ">Inbox</span>
+{% endblock %}
+
+{% block content %}
+<div class="inbox-container">
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="page-title" data-en="Documents Assigned to Me" data-ar="الوثائق الواردة إليّ">Documents Assigned to Me</h2>
+      <p class="page-subtitle text-muted" data-en="Documents sent to you for review and action." data-ar="الوثائق المرسلة إليك للمراجعة والإجراء.">
+        Documents sent to you for review and action.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table custom-table mb-0">
+        <thead>
+          <tr>
+            <th data-en="Document" data-ar="الوثيقة">Document</th>
+            <th data-en="Department" data-ar="القسم">Department</th>
+            <th data-en="Status" data-ar="الحالة">Status</th>
+            <th data-en="Date" data-ar="التاريخ">Date</th>
+            <th data-en="Action" data-ar="الإجراء">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if documents %}
+            {% for doc in documents %}
+            <tr>
+              <td>
+                <div class="fw-semibold">{{ doc.title }}</div>
+                <small class="text-muted">{{ doc.document_number or ('DOC-' ~ doc.id) }}</small>
+              </td>
+              <td>{{ doc.department or 'Computer Engineering - Al-Nahrain University' }}</td>
+              <td>
+                {% if doc.status == 'Approved' %}
+                  <span class="status-badge status-approved">{{ doc.status }}</span>
+                {% elif doc.status == 'Pending' %}
+                  <span class="status-badge status-pending">{{ doc.status }}</span>
+                {% elif doc.status == 'Under Review' %}
+                  <span class="status-badge status-review">{{ doc.status }}</span>
+                {% elif doc.status == 'Rejected' %}
+                  <span class="status-badge status-rejected">{{ doc.status }}</span>
+                {% else %}
+                  <span class="status-badge status-pending">{{ doc.status }}</span>
+                {% endif %}
+              </td>
+              <td class="text-xs text-muted">{{ doc.created_at.strftime('%Y-%m-%d') if doc.created_at else '' }}</td>
+              <td>
+                <a href="{{ url_for('documents.view', doc_id=doc.id) }}" class="btn btn-xs btn-outline-primary">
+                  <i class="bi bi-eye me-1"></i><span data-en="View" data-ar="عرض">View</span>
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="5" class="text-center py-5 text-muted">
+                <i class="bi bi-inbox d-block mb-2" style="font-size: 2rem;"></i>
+                <span data-en="No documents assigned to you yet." data-ar="لا توجد وثائق مرسلة إليك بعد.">No documents assigned to you yet.</span>
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

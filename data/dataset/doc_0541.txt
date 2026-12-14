@@ -1,0 +1,35 @@
+INVOICE
+PrimeEquip Laboratory Supplies
+VAT Registration No: 978170803
+
+Invoice No: FIN-766/2024
+Invoice Date: 13/05/2024
+Due Date: 15/06/2024
+
+BILL TO:
+Department of Mathematics
+Al-Rashid University
+Mecca
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Laptop Computers                    2      $3,224       $6,448
+Laptop Computers                    7      $1,689       $11,823
+Printer Cartridges                  7      $4,909       $34,363
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $52,634.00
+                                              VAT (15%): $7,895.10
+                                              TOTAL:     $60,529.10
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 33 days
+Bank: Riyad Bank
+Account No: 5397241324
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-766/2024 in all payment correspondence.
+
+Authorized by: Lina Al-Mutairi
+Date: 13/05/2024

@@ -1,0 +1,37 @@
+INVOICE
+TechGear Solutions Ltd.
+VAT Registration No: 288472839
+
+Invoice No: FIN-590/2023
+Invoice Date: 2023-09-02
+Due Date: 7 August 2024
+
+BILL TO:
+Department of Mathematics
+Al-Rashid University
+Riyadh
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Projector Unit                      15     $1,219       $18,285
+Research Software License           20     $386         $7,720
+Textbooks (bulk)                    7      $2,654       $18,578
+Office Chairs (set of 5)            19     $166         $3,154
+Lab Equipment                       11     $2,104       $23,144
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $70,881.00
+                                              VAT (15%): $10,632.15
+                                              TOTAL:     $81,513.15
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 27 days
+Bank: SABB
+Account No: 1273372018
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-590/2023 in all payment correspondence.
+
+Authorized by: Nasser Al-Ghamdi
+Date: 2023-09-02

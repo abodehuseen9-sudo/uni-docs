@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-472/2023
+Date: 23/05/2023
+Department: College of Arts and Humanities
+Vendor: Gulf Stationery Traders
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Lab Chemicals                  5      $2,721       $13,605
+Books & Journals               6      $4,493       $26,958
+Lab Chemicals                  4      $4,995       $19,980
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $60,543
+
+Payment Terms: Net 30 days
+Authorized Budget: 2023 Departmental Fund
+Fund Source: Operating Budget
+
+This purchase order is valid for 48 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-472/2023.
+
+Prepared by: Majed Al-Rashidi
+Approved by: Abdullah Al-Shehri
+Finance Department, Al-Rashid University
+Date: 23/05/2023

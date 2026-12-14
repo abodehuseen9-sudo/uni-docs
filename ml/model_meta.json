@@ -1,0 +1,29 @@
+{
+  "best_model": "MultinomialNB",
+  "cv_scores": {
+    "MultinomialNB": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "LinearSVC": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "test_accuracy": 1.0,
+  "test_f1_macro": 1.0,
+  "label_names": [
+    "Official Correspondence",
+    "Administrative Requests",
+    "Meeting Minutes",
+    "Academic Documents",
+    "Human Resources Documents",
+    "Financial Documents"
+  ]
+}

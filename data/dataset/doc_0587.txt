@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-203/2023
+Date: 28/07/2025
+Department: Department of Physics
+Vendor: TechGear Solutions Ltd.
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Lab Chemicals                  1      $117         $117
+Books & Journals               3      $367         $1,101
+Lab Chemicals                  5      $3,104       $15,520
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $16,738
+
+Payment Terms: Net 30 days
+Authorized Budget: 2023 Departmental Fund
+Fund Source: Capital Budget
+
+This purchase order is valid for 72 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-203/2023.
+
+Prepared by: Omar Al-Harbi
+Approved by: Dina Al-Qahtani
+Finance Department, Al-Rashid University
+Date: 28/07/2025

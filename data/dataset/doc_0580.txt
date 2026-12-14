@@ -1,0 +1,36 @@
+DEPARTMENTAL BUDGET REPORT
+Al-Rashid University
+Finance Department
+
+Report No: FIN-618/2023
+Department: Faculty of Engineering
+Fiscal Year: 2023
+Reporting Period: Q3 2023
+Date of Report: 2024-06-07
+
+BUDGET SUMMARY:
+──────────────────────────────────────────────────
+Allocated Budget:          $317,128.00
+Total Expenditures:        $124,658.00
+Remaining Balance:         $192,470.00
+Utilization Rate:          39.3%
+──────────────────────────────────────────────────
+
+EXPENDITURE BREAKDOWN:
+  Personnel Costs:         $68,561
+  Equipment & Supplies:    $24,931
+  Travel & Conferences:    $12,465
+  Research Activities:     $12,465
+  Miscellaneous:           $6,232
+──────────────────────────────────────────────────
+Total:                     $124,658
+
+NOTES:
+The Faculty of Engineering has maintained expenditures within the approved budget for this period. 
+Budget utilization is on track.
+All expenditures have been verified against original invoices and purchase orders.
+
+Prepared by: Huda Al-Enezi
+Reviewed by: Sana Al-Zahrani
+Finance Department, Al-Rashid University
+Date: 2024-06-07

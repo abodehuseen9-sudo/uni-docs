@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Generated Documents Archive — UniDocs{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Dashboard</a></span>
+<span class="breadcrumb-item"><a href="{{ url_for('generation.index') }}">Generation</a></span>
+<span class="breadcrumb-item active" data-en="Archive" data-ar="الأرشيف">Archive</span>
+{% endblock %}
+
+{% block content %}
+<div class="generated-list-container">
+  <!-- Header -->
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="page-title" data-en="Generated Documents Archive" data-ar="أرشيف الوثائق المولدة">Generated Documents Archive</h2>
+      <p class="page-subtitle text-muted" data-en="Search, preview, and download institutional correspondence, requests, and meeting records." data-ar="بحث ومعاينة وتنزيل المراسلات الإدارية والطلبات ومحاضر الاجتماعات المعتمدة.">
+        Search, preview, and download institutional correspondence, requests, and meeting records.
+      </p>
+    </div>
+    <div>
+      <a href="{{ url_for('generation.index') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle-fill me-1"></i>
+        <span data-en="Generate New Document" data-ar="توليد وثيقة جديدة">Generate New Document</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Filters & Search Toolbar -->
+  <div class="card p-3 mb-4">
+    <form method="GET" action="{{ url_for('generation.list_documents') }}" class="row g-2 align-items-center">
+      <div class="col-md-4">
+        <div class="input-icon-wrap">
+          <i class="bi bi-search input-icon"></i>
+          <input type="text" name="q" value="{{ search_query }}" class="form-control" placeholder="Search by title..." data-en-placeholder="Search by title..." data-ar-placeholder="ابحث بالعنوان..." />
+        </div>
+      </div>
+      <div class="col-sm-4 col-md-3">
+        <select name="template" class="form-select" onchange="this.form.submit()">
+          <option value="all" {% if current_template == 'all' %}selected{% endif %}>All Templates</option>
+          {% for k, cfg in templates.items() %}
+            <option value="{{ k }}" {% if current_template == k %}selected{% endif %}>{{ cfg.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-4 col-md-3">
+        <select name="status" class="form-select" onchange="this.form.submit()">
+          <option value="all" {% if current_status == 'all' %}selected{% endif %}>All Statuses</option>
+          <option value="Approved" {% if current_status == 'Approved' %}selected{% endif %}>Approved &amp; Certified</option>
+          <option value="Draft" {% if current_status == 'Draft' %}selected{% endif %}>Draft</option>
+        </select>
+      </div>
+      <div class="col-sm-4 col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-secondary w-100" data-en="Filter" data-ar="تصفية">Filter</button>
+        {% if search_query or current_template != 'all' or current_status != 'all' %}
+          <a href="{{ url_for('generation.list_documents') }}" class="btn btn-outline-secondary" title="Reset Filters">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  <!-- Table -->
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table custom-table mb-0">
+        <thead>
+          <tr>
+            <th data-en="Document Title" data-ar="عنوان الوثيقة">Document Title</th>
+            <th data-en="Template Type" data-ar="نوع القالب">Template Type</th>
+            <th data-en="Creator" data-ar="الكاتب">Creator</th>
+            <th data-en="Status" data-ar="الحالة">Status</th>
+            <th data-en="Created Date" data-ar="تاريخ الإنشاء">Created Date</th>
+            <th class="text-end" data-en="Actions &amp; Export" data-ar="الإجراءات والتصدير">Actions &amp; Export</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if documents %}
+            {% for doc in documents %}
+            <tr>
+              <td>
+                <div class="fw-semibold text-primary">
+                  <a href="{{ url_for('generation.preview', doc_id=doc.id) }}" class="text-decoration-none text-primary">
+                    {{ doc.title }}
+                  </a>
+                </div>
+                <small class="text-muted">Doc ID: #{{ doc.id }}</small>
+              </td>
+              <td>
+                <span class="badge badge-secondary">
+                  {{ doc.template_type.replace('_', ' ')|title }}
+                </span>
+              </td>
+              <td>{{ doc.creator.username if doc.creator else 'System' }}</td>
+              <td>
+                {% if doc.status == 'Approved' %}
+                  <span class="status-badge status-approved" data-en="Approved" data-ar="معتمد">Approved</span>
+                {% else %}
+                  <span class="status-badge status-pending" data-en="Draft" data-ar="مسودة">Draft</span>
+                {% endif %}
+              </td>
+              <td class="text-xs text-muted">{{ doc.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td class="text-end">
+                <div class="d-inline-flex gap-1">
+                  <a href="{{ url_for('generation.preview', doc_id=doc.id) }}" class="btn btn-xs btn-outline-secondary" title="View Preview">
+                    <i class="bi bi-eye"></i>
+                  </a>
+                  <a href="{{ url_for('generation.export_pdf', doc_id=doc.id) }}" class="btn btn-xs btn-outline-danger" title="Export PDF">
+                    <i class="bi bi-file-earmark-pdf"></i> PDF
+                  </a>
+                  <a href="{{ url_for('generation.export_word', doc_id=doc.id) }}" class="btn btn-xs btn-outline-primary" title="Export Word">
+                    <i class="bi bi-file-earmark-word"></i> Word
+                  </a>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="6" class="text-center py-5 text-muted">
+                <i class="bi bi-folder2-open fs-2 d-block mb-2 text-muted"></i>
+                <div class="fw-semibold mb-1" data-en="No generated documents match your criteria." data-ar="لا توجد وثائق مولدة تطابق معايير البحث.">No generated documents match your criteria.</div>
+                <a href="{{ url_for('generation.index') }}" class="btn btn-sm btn-primary mt-2">
+                  <i class="bi bi-magic me-1"></i>
+                  <span data-en="Launch Generation Wizard" data-ar="بدء معالج التوليد">Launch Generation Wizard</span>
+                </a>
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if pagination.pages > 1 %}
+    <div class="card-footer d-flex justify-content-between align-items-center py-2 px-4">
+      <small class="text-muted">
+        Showing page {{ pagination.page }} of {{ pagination.pages }} ({{ pagination.total }} items)
+      </small>
+      <nav>
+        <ul class="pagination pagination-sm mb-0">
+          {% if pagination.has_prev %}
+          <li class="page-item">
+            <a class="page-link" href="{{ url_for('generation.list_documents', page=pagination.prev_num, template=current_template, status=current_status, q=search_query) }}">&laquo;</a>
+          </li>
+          {% endif %}
+          {% for p in pagination.iter_pages(left_edge=2, right_edge=2, left_current=2, right_current=2) %}
+            {% if p %}
+              <li class="page-item {% if p == pagination.page %}active{% endif %}">
+                <a class="page-link" href="{{ url_for('generation.list_documents', page=p, template=current_template, status=current_status, q=search_query) }}">{{ p }}</a>
+              </li>
+            {% else %}
+              <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+            {% endif %}
+          {% endfor %}
+          {% if pagination.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="{{ url_for('generation.list_documents', page=pagination.next_num, template=current_template, status=current_status, q=search_query) }}">&raquo;</a>
+          </li>
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+

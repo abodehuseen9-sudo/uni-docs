@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-862/2025
+Date: 15/12/2025
+Department: Faculty of Engineering
+Vendor: TechGear Solutions Ltd.
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Office Furniture               6      $3,792       $22,752
+Office Furniture               8      $3,134       $25,072
+Books & Journals               5      $4,106       $20,530
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $68,354
+
+Payment Terms: Net 30 days
+Authorized Budget: 2025 Departmental Fund
+Fund Source: Capital Budget
+
+This purchase order is valid for 64 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-862/2025.
+
+Prepared by: Wael Al-Khalidi
+Approved by: Yasmin Al-Shehri
+Finance Department, Al-Rashid University
+Date: 15/12/2025

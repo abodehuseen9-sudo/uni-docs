@@ -1,0 +1,63 @@
+======================================================================
+ACADEMIC DOCUMENT AUTOMATION SYSTEM — MODEL EVALUATION REPORT
+======================================================================
+
+Evaluation Set Size: 120 documents (20% held-out test split)
+Categories Evaluated: 6
+
+----------------------------------------------------------------------
+OVERALL COMPARISON
+----------------------------------------------------------------------
+Model                               Accuracy     Macro F1    
+ML Pipeline (Trained)               1.0000       1.0000
+Keyword Baseline (Rule-based)       0.6583       0.6553
+
+----------------------------------------------------------------------
+ML MODEL DETAILED CLASSIFICATION REPORT
+----------------------------------------------------------------------
+                           precision    recall  f1-score   support
+
+  Official Correspondence       1.00      1.00      1.00        20
+  Administrative Requests       1.00      1.00      1.00        20
+          Meeting Minutes       1.00      1.00      1.00        20
+       Academic Documents       1.00      1.00      1.00        20
+Human Resources Documents       1.00      1.00      1.00        20
+      Financial Documents       1.00      1.00      1.00        20
+
+                 accuracy                           1.00       120
+                macro avg       1.00      1.00      1.00       120
+             weighted avg       1.00      1.00      1.00       120
+
+
+----------------------------------------------------------------------
+KEYWORD BASELINE DETAILED CLASSIFICATION REPORT
+----------------------------------------------------------------------
+                           precision    recall  f1-score   support
+
+  Official Correspondence       0.33      1.00      0.50        20
+  Administrative Requests       1.00      0.10      0.18        20
+          Meeting Minutes       1.00      1.00      1.00        20
+       Academic Documents       1.00      0.50      0.67        20
+Human Resources Documents       0.94      0.75      0.83        20
+      Financial Documents       1.00      0.60      0.75        20
+
+                 accuracy                           0.66       120
+                macro avg       0.88      0.66      0.66       120
+             weighted avg       0.88      0.66      0.66       120
+
+
+----------------------------------------------------------------------
+ML CONFUSION MATRIX
+----------------------------------------------------------------------
+Rows = Ground Truth, Columns = Predicted Class
+    20     0     0     0     0     0
+     0    20     0     0     0     0
+     0     0    20     0     0     0
+     0     0     0    20     0     0
+     0     0     0     0    20     0
+     0     0     0     0     0    20
+
+======================================================================
+Confusion Matrix Plot: /home/abdullah/.gemini/antigravity/scratch/uni-doc-system/university-docs/results/confusion_matrix.png
+Model File: /home/abdullah/.gemini/antigravity/scratch/uni-doc-system/university-docs/ml/model.joblib
+======================================================================

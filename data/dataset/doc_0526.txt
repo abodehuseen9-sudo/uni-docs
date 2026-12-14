@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-193/2025
+Date: 03/12/2023
+Department: College of Business Administration
+Vendor: Al-Amal Office Supplies Co.
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Computer Equipment             7      $2,724       $19,068
+Software License               4      $3,999       $15,996
+Lab Chemicals                  8      $1,624       $12,992
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $48,056
+
+Payment Terms: Net 30 days
+Authorized Budget: 2024 Departmental Fund
+Fund Source: Development Fund
+
+This purchase order is valid for 48 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-193/2025.
+
+Prepared by: Amira Al-Mutairi
+Approved by: Nour Al-Otaibi
+Finance Department, Al-Rashid University
+Date: 03/12/2023

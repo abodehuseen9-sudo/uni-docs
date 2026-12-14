@@ -1,0 +1,34 @@
+INVOICE
+SafeNet IT Systems
+VAT Registration No: 801617283
+
+Invoice No: FIN-577/2025
+Invoice Date: 2024-05-16
+Due Date: 2024-02-20
+
+BILL TO:
+College of Information Technology
+Al-Rashid University
+Khobar
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Printer Cartridges                  12     $485         $5,820
+Projector Unit                      15     $3,216       $48,240
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $54,060.00
+                                              VAT (15%): $8,109.00
+                                              TOTAL:     $62,169.00
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 41 days
+Bank: SABB
+Account No: 8933554338
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-577/2025 in all payment correspondence.
+
+Authorized by: Bilal Al-Hamdan
+Date: 2024-05-16

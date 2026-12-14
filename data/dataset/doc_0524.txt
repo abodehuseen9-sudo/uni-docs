@@ -1,0 +1,36 @@
+DEPARTMENTAL BUDGET REPORT
+Al-Rashid University
+Finance Department
+
+Report No: FIN-373/2023
+Department: Faculty of Medicine
+Fiscal Year: 2023
+Reporting Period: Q1 2023
+Date of Report: 2025-04-16
+
+BUDGET SUMMARY:
+──────────────────────────────────────────────────
+Allocated Budget:          $475,069.00
+Total Expenditures:        $77,384.00
+Remaining Balance:         $397,685.00
+Utilization Rate:          16.3%
+──────────────────────────────────────────────────
+
+EXPENDITURE BREAKDOWN:
+  Personnel Costs:         $42,561
+  Equipment & Supplies:    $15,476
+  Travel & Conferences:    $7,738
+  Research Activities:     $7,738
+  Miscellaneous:           $3,869
+──────────────────────────────────────────────────
+Total:                     $77,384
+
+NOTES:
+The Faculty of Medicine has maintained expenditures within the approved budget for this period. 
+Budget utilization is on track.
+All expenditures have been verified against original invoices and purchase orders.
+
+Prepared by: Amira Al-Mutairi
+Reviewed by: Yasmin Al-Shehri
+Finance Department, Al-Rashid University
+Date: 2025-04-16

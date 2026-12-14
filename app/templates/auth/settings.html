@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Settings — UniDocs{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item active" data-en="Settings" data-ar="الإعدادات">Settings</span>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="page-title" data-en="Account Settings" data-ar="إعدادات الحساب">Account Settings</h2>
+      <p class="page-subtitle text-muted" data-en="Update your profile information, profile image, and password." data-ar="حدّث بياناتك الشخصية وصورتك وكلمة المرور.">
+        Update your profile information, profile image, and password.
+      </p>
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-xl-5">
+      <div class="card">
+        <div class="card-body p-4">
+          <!-- Current avatar preview -->
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="user-avatar-badge" style="width: 64px; height: 64px; font-size: 1.5rem;">
+              {% if current_user.profile_image %}
+                <img src="{{ url_for('uploaded_file', filename=current_user.profile_image) }}" alt="{{ current_user.full_name or current_user.username }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;" />
+              {% else %}
+                {{ current_user.username[0]|upper }}
+              {% endif %}
+            </div>
+            <div>
+              <div class="fw-semibold">{{ current_user.full_name or current_user.username }}</div>
+              <small class="text-muted">@{{ current_user.username }} &bull; {{ current_user.email }}</small>
+            </div>
+          </div>
+
+          <form method="POST" action="{{ url_for('auth.settings') }}" enctype="multipart/form-data" novalidate>
+            {{ form.hidden_tag() }}
+
+            <!-- Full Name -->
+            <div class="form-group mb-3">
+              <label class="form-label" for="full_name" data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
+              <div class="input-icon-wrap">
+                <i class="bi bi-person input-icon"></i>
+                {{ form.full_name(class="form-control" + (" is-invalid" if form.full_name.errors else ""), id="full_name") }}
+              </div>
+              {% for error in form.full_name.errors %}
+                <div class="invalid-feedback d-block">{{ error }}</div>
+              {% endfor %}
+            </div>
+
+            <!-- Profile Image -->
+            <div class="form-group mb-3">
+              <label class="form-label" for="profile_image" data-en="Profile Image" data-ar="الصورة الشخصية">Profile Image</label>
+              {{ form.profile_image(class="form-control" + (" is-invalid" if form.profile_image.errors else ""), id="profile_image") }}
+              {% for error in form.profile_image.errors %}
+                <div class="invalid-feedback d-block">{{ error }}</div>
+              {% endfor %}
+              <small class="text-muted" data-en="Allowed formats: png, jpg, jpeg, tiff." data-ar="الصيغ المسموحة: png، jpg، jpeg، tiff.">Allowed formats: png, jpg, jpeg, tiff.</small>
+            </div>
+
+            <!-- New Password (optional) -->
+            <div class="form-group mb-4">
+              <label class="form-label" for="new_password" data-en="New Password (optional)" data-ar="كلمة مرور جديدة (اختياري)">New Password (optional)</label>
+              <div class="input-icon-wrap">
+                <i class="bi bi-lock input-icon"></i>
+                {{ form.new_password(class="form-control" + (" is-invalid" if form.new_password.errors else ""), id="new_password") }}
+              </div>
+              {% for error in form.new_password.errors %}
+                <div class="invalid-feedback d-block">{{ error }}</div>
+              {% endfor %}
+              <small class="text-muted" data-en="Leave blank to keep your current password." data-ar="اتركه فارغاً للإبقاء على كلمة المرور الحالية.">Leave blank to keep your current password.</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+              <span data-en="Save Changes" data-ar="حفظ التعديلات">Save Changes</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

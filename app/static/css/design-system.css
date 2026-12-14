@@ -1,0 +1,165 @@
+/* === UNIVERSITY DOC SYSTEM — LUXURY BLACK & GOLD DESIGN SYSTEM === */
+/* Royal Obsidian & Gold Tokens, Component Surfaces, Typography */
+
+:root {
+  /* Royal Gold Palette */
+  --gold-50:  #fffdf5;
+  --gold-100: #fef7da;
+  --gold-200: #fde68a;
+  --gold-300: #fcd34d;
+  --gold-400: #fbbf24;
+  --gold-500: #d4af37;  /* Pure Royal Metallic Gold */
+  --gold-600: #c59b27;  /* Rich Gold */
+  --gold-700: #b8860b;  /* Dark Goldenrod */
+  --gold-800: #92400e;  /* Deep Antique Bronze */
+  --gold-900: #78350f;
+  --gold-glow: 0 0 20px rgba(212, 175, 55, 0.35);
+
+  /* Brand Tokens Mapped to Gold */
+  --brand-50:  var(--gold-100);
+  --brand-100: var(--gold-200);
+  --brand-200: var(--gold-300);
+  --brand-300: var(--gold-400);
+  --brand-400: var(--gold-500);
+  --brand-500: #d4af37;
+  --brand-600: #c59b27;
+  --brand-700: #b8860b;
+  --brand-800: #92400e;
+  --brand-900: #78350f;
+  --brand-btn-text: #09090b;
+
+  /* Neutral Slate / Obsidian */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  /* Semantic status colours */
+  --color-pending:     #f59e0b;
+  --color-pending-bg:  rgba(245, 158, 11, 0.15);
+  --color-review:      #38bdf8;
+  --color-review-bg:   rgba(56, 189, 248, 0.15);
+  --color-approved:    #10b981;
+  --color-approved-bg: rgba(16, 185, 129, 0.15);
+  --color-rejected:    #f43f5e;
+  --color-rejected-bg: rgba(244, 63, 94, 0.15);
+  --color-draft:       #d4af37;
+  --color-draft-bg:    rgba(212, 175, 55, 0.15);
+
+  /* Black & Gold Theme (Default) */
+  --bg-primary:          #08080b;
+  --bg-secondary:        #0f0f15;
+  --bg-tertiary:         #15151e;
+  --sidebar-bg:          #0b0b10;
+  --sidebar-border:      rgba(212, 175, 55, 0.22);
+  --text-primary:        #fcfcfd;
+  --text-secondary:      #d1d5db;
+  --text-muted:          #9ca3af;
+  --border-color:        rgba(212, 175, 55, 0.16);
+  --border-color-strong: rgba(212, 175, 55, 0.35);
+  --card-bg:             #0f0f15;
+  --card-shadow:         0 4px 20px rgba(0, 0, 0, 0.7), 0 0 1px rgba(212, 175, 55, 0.22);
+  --card-shadow-hover:   0 8px 30px rgba(0, 0, 0, 0.85), 0 0 15px rgba(212, 175, 55, 0.32);
+  --input-bg:            #14141c;
+  --input-border:        rgba(212, 175, 55, 0.30);
+  --topbar-bg:           rgba(11, 11, 16, 0.94);
+  --topbar-border:       rgba(212, 175, 55, 0.22);
+
+  /* Spacing */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Border radius */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-sans:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-arabic:  'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+  --text-xs:    0.75rem;
+  --text-sm:    0.875rem;
+  --text-base:  1rem;
+  --text-lg:    1.125rem;
+  --text-xl:    1.25rem;
+  --text-2xl:   1.5rem;
+  --text-3xl:   1.875rem;
+  --text-4xl:   2.25rem;
+  --fw-normal:   400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --lh-tight:    1.25;
+  --lh-normal:   1.5;
+  --lh-relaxed:  1.75;
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow:   300ms ease;
+
+  /* Layout */
+  --sidebar-width:           256px;
+  --sidebar-collapsed-width: 72px;
+  --topbar-height:           64px;
+}
+
+/* Explicit Dark Theme (Deep Obsidian & Shimmering Gold) */
+[data-theme='dark'] {
+  --bg-primary:          #000000;
+  --bg-secondary:        #09090b;
+  --bg-tertiary:         #12121a;
+  --sidebar-bg:          #07070b;
+  --sidebar-border:      rgba(212, 175, 55, 0.25);
+  --text-primary:        #ffffff;
+  --text-secondary:      #e5e7eb;
+  --text-muted:          #9ca3af;
+  --border-color:        rgba(212, 175, 55, 0.18);
+  --border-color-strong: rgba(212, 175, 55, 0.40);
+  --card-bg:             #0b0b10;
+  --card-shadow:         0 4px 25px rgba(0, 0, 0, 0.8), 0 0 1px rgba(212, 175, 55, 0.3);
+  --card-shadow-hover:   0 8px 35px rgba(0, 0, 0, 0.95), 0 0 18px rgba(212, 175, 55, 0.4);
+  --input-bg:            #101017;
+  --input-border:        rgba(212, 175, 55, 0.35);
+  --topbar-bg:           rgba(7, 7, 11, 0.96);
+  --topbar-border:       rgba(212, 175, 55, 0.25);
+  --brand-btn-text:      #08080b;
+}
+
+/* Light Theme: Bright white surfaces, dark ink, lustrous gold accents */
+[data-theme='light'] {
+  --bg-primary:          #f8f9fa;
+  --bg-secondary:        #ffffff;
+  --bg-tertiary:         #f1f3f5;
+  --sidebar-bg:          #ffffff;
+  --sidebar-border:      rgba(15, 23, 42, 0.10);
+  --text-primary:        #0b0b0f;
+  --text-secondary:      #374151;
+  --text-muted:          #6b7280;
+  --border-color:        rgba(15, 23, 42, 0.12);
+  --border-color-strong: rgba(15, 23, 42, 0.28);
+  --card-bg:             #ffffff;
+  --card-shadow:         0 4px 20px rgba(15, 23, 42, 0.06), 0 0 1px rgba(15, 23, 42, 0.06);
+  --card-shadow-hover:   0 8px 30px rgba(15, 23, 42, 0.12), 0 0 12px rgba(212, 175, 55, 0.28);
+  --input-bg:            #ffffff;
+  --input-border:        rgba(15, 23, 42, 0.20);
+  --topbar-bg:           rgba(255, 255, 255, 0.94);
+  --topbar-border:       rgba(15, 23, 42, 0.10);
+  --brand-btn-text:      #09090b;
+}

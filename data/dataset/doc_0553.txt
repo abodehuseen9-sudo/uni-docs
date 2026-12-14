@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-194/2023
+Date: 9 August 2023
+Department: College of Information Technology
+Vendor: PrimeEquip Laboratory Supplies
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Office Furniture               4      $3,944       $15,776
+Computer Equipment             6      $2,637       $15,822
+Software License               8      $1,874       $14,992
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $46,590
+
+Payment Terms: Net 30 days
+Authorized Budget: 2025 Departmental Fund
+Fund Source: Development Fund
+
+This purchase order is valid for 36 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-194/2023.
+
+Prepared by: Majed Al-Khalidi
+Approved by: Layla Al-Qahtani
+Finance Department, Al-Rashid University
+Date: 9 August 2023

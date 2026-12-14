@@ -1,0 +1,36 @@
+DEPARTMENTAL BUDGET REPORT
+Al-Rashid University
+Finance Department
+
+Report No: FIN-399/2025
+Department: Department of Physics
+Fiscal Year: 2024
+Reporting Period: Q4 2024
+Date of Report: 25/08/2023
+
+BUDGET SUMMARY:
+──────────────────────────────────────────────────
+Allocated Budget:          $218,566.00
+Total Expenditures:        $157,129.00
+Remaining Balance:         $61,437.00
+Utilization Rate:          71.9%
+──────────────────────────────────────────────────
+
+EXPENDITURE BREAKDOWN:
+  Personnel Costs:         $86,420
+  Equipment & Supplies:    $31,425
+  Travel & Conferences:    $15,712
+  Research Activities:     $15,712
+  Miscellaneous:           $7,856
+──────────────────────────────────────────────────
+Total:                     $157,129
+
+NOTES:
+The Department of Physics has maintained expenditures within the approved budget for this period. 
+Budget utilization is on track.
+All expenditures have been verified against original invoices and purchase orders.
+
+Prepared by: Tariq Al-Mansouri
+Reviewed by: Maha Al-Rashidi
+Finance Department, Al-Rashid University
+Date: 25/08/2023

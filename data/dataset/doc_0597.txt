@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-989/2025
+Date: 1 July 2025
+Department: Faculty of Law
+Vendor: SafeNet IT Systems
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Software License               5      $1,049       $5,245
+Lab Chemicals                  7      $4,693       $32,851
+Office Furniture               3      $4,565       $13,695
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $51,791
+
+Payment Terms: Net 30 days
+Authorized Budget: 2025 Departmental Fund
+Fund Source: Research Grant
+
+This purchase order is valid for 30 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-989/2025.
+
+Prepared by: Rana Al-Rashidi
+Approved by: Maha Al-Dosari
+Finance Department, Al-Rashid University
+Date: 1 July 2025

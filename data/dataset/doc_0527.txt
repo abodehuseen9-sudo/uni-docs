@@ -1,0 +1,31 @@
+PURCHASE ORDER / FINANCIAL MEMO
+Al-Rashid University
+Finance & Procurement Department
+
+Document No: FIN-553/2023
+Date: 28/10/2025
+Department: Department of Biology
+Vendor: SafeNet IT Systems
+
+This document authorizes procurement of the following items/services:
+
+───────────────────────────────────────────────────────
+Item                           Qty    Unit Price   Total
+───────────────────────────────────────────────────────
+Computer Equipment             2      $1,641       $3,282
+Lab Chemicals                  6      $1,965       $11,790
+Lab Chemicals                  7      $4,952       $34,664
+───────────────────────────────────────────────────────
+                                   GRAND TOTAL:  $49,736
+
+Payment Terms: Net 30 days
+Authorized Budget: 2023 Departmental Fund
+Fund Source: Capital Budget
+
+This purchase order is valid for 68 days from the date of issue.
+All deliveries must be accompanied by this purchase order number: FIN-553/2023.
+
+Prepared by: Fatima Al-Otaibi
+Approved by: Yousef Al-Hamdan
+Finance Department, Al-Rashid University
+Date: 28/10/2025

@@ -1,0 +1,36 @@
+INVOICE
+Global Education Publishers
+VAT Registration No: 548543471
+
+Invoice No: FIN-603/2025
+Invoice Date: 15/03/2025
+Due Date: 2023-06-28
+
+BILL TO:
+Department of Architecture
+Al-Rashid University
+Mecca
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Laboratory Chemicals                5      $959         $4,795
+Textbooks (bulk)                    11     $2,444       $26,884
+Laptop Computers                    12     $4,988       $59,856
+Research Software License           1      $4,885       $4,885
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $96,420.00
+                                              VAT (15%): $14,463.00
+                                              TOTAL:     $110,883.00
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 31 days
+Bank: Riyad Bank
+Account No: 5395659971
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-603/2025 in all payment correspondence.
+
+Authorized by: Khalid Al-Khalidi
+Date: 15/03/2025

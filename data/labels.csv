@@ -1,0 +1,601 @@
+filename,category,category_id
+doc_0495.txt,Human Resources Documents,4
+doc_0282.txt,Meeting Minutes,2
+doc_0248.txt,Meeting Minutes,2
+doc_0327.txt,Academic Documents,3
+doc_0396.txt,Academic Documents,3
+doc_0163.txt,Administrative Requests,1
+doc_0254.txt,Meeting Minutes,2
+doc_0078.txt,Official Correspondence,0
+doc_0488.txt,Human Resources Documents,4
+doc_0258.txt,Meeting Minutes,2
+doc_0274.txt,Meeting Minutes,2
+doc_0318.txt,Academic Documents,3
+doc_0384.txt,Academic Documents,3
+doc_0217.txt,Meeting Minutes,2
+doc_0101.txt,Administrative Requests,1
+doc_0230.txt,Meeting Minutes,2
+doc_0102.txt,Administrative Requests,1
+doc_0512.txt,Financial Documents,5
+doc_0315.txt,Academic Documents,3
+doc_0242.txt,Meeting Minutes,2
+doc_0328.txt,Academic Documents,3
+doc_0574.txt,Financial Documents,5
+doc_0460.txt,Human Resources Documents,4
+doc_0186.txt,Administrative Requests,1
+doc_0370.txt,Academic Documents,3
+doc_0226.txt,Meeting Minutes,2
+doc_0017.txt,Official Correspondence,0
+doc_0360.txt,Academic Documents,3
+doc_0553.txt,Financial Documents,5
+doc_0493.txt,Human Resources Documents,4
+doc_0379.txt,Academic Documents,3
+doc_0467.txt,Human Resources Documents,4
+doc_0134.txt,Administrative Requests,1
+doc_0356.txt,Academic Documents,3
+doc_0476.txt,Human Resources Documents,4
+doc_0044.txt,Official Correspondence,0
+doc_0346.txt,Academic Documents,3
+doc_0173.txt,Administrative Requests,1
+doc_0187.txt,Administrative Requests,1
+doc_0133.txt,Administrative Requests,1
+doc_0270.txt,Meeting Minutes,2
+doc_0015.txt,Official Correspondence,0
+doc_0579.txt,Financial Documents,5
+doc_0345.txt,Academic Documents,3
+doc_0377.txt,Academic Documents,3
+doc_0537.txt,Financial Documents,5
+doc_0582.txt,Financial Documents,5
+doc_0279.txt,Meeting Minutes,2
+doc_0391.txt,Academic Documents,3
+doc_0290.txt,Meeting Minutes,2
+doc_0259.txt,Meeting Minutes,2
+doc_0198.txt,Administrative Requests,1
+doc_0201.txt,Meeting Minutes,2
+doc_0306.txt,Academic Documents,3
+doc_0013.txt,Official Correspondence,0
+doc_0244.txt,Meeting Minutes,2
+doc_0227.txt,Meeting Minutes,2
+doc_0169.txt,Administrative Requests,1
+doc_0309.txt,Academic Documents,3
+doc_0114.txt,Administrative Requests,1
+doc_0135.txt,Administrative Requests,1
+doc_0449.txt,Human Resources Documents,4
+doc_0180.txt,Administrative Requests,1
+doc_0170.txt,Administrative Requests,1
+doc_0474.txt,Human Resources Documents,4
+doc_0210.txt,Meeting Minutes,2
+doc_0352.txt,Academic Documents,3
+doc_0202.txt,Meeting Minutes,2
+doc_0192.txt,Administrative Requests,1
+doc_0461.txt,Human Resources Documents,4
+doc_0558.txt,Financial Documents,5
+doc_0257.txt,Meeting Minutes,2
+doc_0147.txt,Administrative Requests,1
+doc_0311.txt,Academic Documents,3
+doc_0455.txt,Human Resources Documents,4
+doc_0286.txt,Meeting Minutes,2
+doc_0435.txt,Human Resources Documents,4
+doc_0387.txt,Academic Documents,3
+doc_0508.txt,Financial Documents,5
+doc_0067.txt,Official Correspondence,0
+doc_0223.txt,Meeting Minutes,2
+doc_0423.txt,Human Resources Documents,4
+doc_0030.txt,Official Correspondence,0
+doc_0532.txt,Financial Documents,5
+doc_0317.txt,Academic Documents,3
+doc_0353.txt,Academic Documents,3
+doc_0158.txt,Administrative Requests,1
+doc_0267.txt,Meeting Minutes,2
+doc_0028.txt,Official Correspondence,0
+doc_0312.txt,Academic Documents,3
+doc_0264.txt,Meeting Minutes,2
+doc_0014.txt,Official Correspondence,0
+doc_0431.txt,Human Resources Documents,4
+doc_0369.txt,Academic Documents,3
+doc_0240.txt,Meeting Minutes,2
+doc_0294.txt,Meeting Minutes,2
+doc_0205.txt,Meeting Minutes,2
+doc_0497.txt,Human Resources Documents,4
+doc_0481.txt,Human Resources Documents,4
+doc_0458.txt,Human Resources Documents,4
+doc_0489.txt,Human Resources Documents,4
+doc_0424.txt,Human Resources Documents,4
+doc_0385.txt,Academic Documents,3
+doc_0293.txt,Meeting Minutes,2
+doc_0089.txt,Official Correspondence,0
+doc_0213.txt,Meeting Minutes,2
+doc_0277.txt,Meeting Minutes,2
+doc_0176.txt,Administrative Requests,1
+doc_0599.txt,Financial Documents,5
+doc_0039.txt,Official Correspondence,0
+doc_0559.txt,Financial Documents,5
+doc_0339.txt,Academic Documents,3
+doc_0518.txt,Financial Documents,5
+doc_0047.txt,Official Correspondence,0
+doc_0300.txt,Meeting Minutes,2
+doc_0118.txt,Administrative Requests,1
+doc_0526.txt,Financial Documents,5
+doc_0093.txt,Official Correspondence,0
+doc_0016.txt,Official Correspondence,0
+doc_0262.txt,Meeting Minutes,2
+doc_0577.txt,Financial Documents,5
+doc_0080.txt,Official Correspondence,0
+doc_0029.txt,Official Correspondence,0
+doc_0541.txt,Financial Documents,5
+doc_0174.txt,Administrative Requests,1
+doc_0313.txt,Academic Documents,3
+doc_0152.txt,Administrative Requests,1
+doc_0358.txt,Academic Documents,3
+doc_0405.txt,Human Resources Documents,4
+doc_0132.txt,Administrative Requests,1
+doc_0178.txt,Administrative Requests,1
+doc_0232.txt,Meeting Minutes,2
+doc_0046.txt,Official Correspondence,0
+doc_0166.txt,Administrative Requests,1
+doc_0447.txt,Human Resources Documents,4
+doc_0041.txt,Official Correspondence,0
+doc_0045.txt,Official Correspondence,0
+doc_0050.txt,Official Correspondence,0
+doc_0164.txt,Administrative Requests,1
+doc_0006.txt,Official Correspondence,0
+doc_0580.txt,Financial Documents,5
+doc_0007.txt,Official Correspondence,0
+doc_0263.txt,Meeting Minutes,2
+doc_0143.txt,Administrative Requests,1
+doc_0291.txt,Meeting Minutes,2
+doc_0527.txt,Financial Documents,5
+doc_0090.txt,Official Correspondence,0
+doc_0552.txt,Financial Documents,5
+doc_0260.txt,Meeting Minutes,2
+doc_0182.txt,Administrative Requests,1
+doc_0514.txt,Financial Documents,5
+doc_0519.txt,Financial Documents,5
+doc_0448.txt,Human Resources Documents,4
+doc_0129.txt,Administrative Requests,1
+doc_0023.txt,Official Correspondence,0
+doc_0463.txt,Human Resources Documents,4
+doc_0085.txt,Official Correspondence,0
+doc_0584.txt,Financial Documents,5
+doc_0191.txt,Administrative Requests,1
+doc_0324.txt,Academic Documents,3
+doc_0446.txt,Human Resources Documents,4
+doc_0583.txt,Financial Documents,5
+doc_0299.txt,Meeting Minutes,2
+doc_0491.txt,Human Resources Documents,4
+doc_0430.txt,Human Resources Documents,4
+doc_0276.txt,Meeting Minutes,2
+doc_0586.txt,Financial Documents,5
+doc_0162.txt,Administrative Requests,1
+doc_0515.txt,Financial Documents,5
+doc_0154.txt,Administrative Requests,1
+doc_0250.txt,Meeting Minutes,2
+doc_0214.txt,Meeting Minutes,2
+doc_0183.txt,Administrative Requests,1
+doc_0546.txt,Financial Documents,5
+doc_0061.txt,Official Correspondence,0
+doc_0570.txt,Financial Documents,5
+doc_0381.txt,Academic Documents,3
+doc_0470.txt,Human Resources Documents,4
+doc_0116.txt,Administrative Requests,1
+doc_0434.txt,Human Resources Documents,4
+doc_0165.txt,Administrative Requests,1
+doc_0072.txt,Official Correspondence,0
+doc_0547.txt,Financial Documents,5
+doc_0322.txt,Academic Documents,3
+doc_0479.txt,Human Resources Documents,4
+doc_0442.txt,Human Resources Documents,4
+doc_0395.txt,Academic Documents,3
+doc_0010.txt,Official Correspondence,0
+doc_0236.txt,Meeting Minutes,2
+doc_0393.txt,Academic Documents,3
+doc_0256.txt,Meeting Minutes,2
+doc_0273.txt,Meeting Minutes,2
+doc_0355.txt,Academic Documents,3
+doc_0285.txt,Meeting Minutes,2
+doc_0035.txt,Official Correspondence,0
+doc_0184.txt,Administrative Requests,1
+doc_0289.txt,Meeting Minutes,2
+doc_0335.txt,Academic Documents,3
+doc_0287.txt,Meeting Minutes,2
+doc_0321.txt,Academic Documents,3
+doc_0019.txt,Official Correspondence,0
+doc_0500.txt,Human Resources Documents,4
+doc_0428.txt,Human Resources Documents,4
+doc_0401.txt,Human Resources Documents,4
+doc_0566.txt,Financial Documents,5
+doc_0053.txt,Official Correspondence,0
+doc_0304.txt,Academic Documents,3
+doc_0425.txt,Human Resources Documents,4
+doc_0060.txt,Official Correspondence,0
+doc_0490.txt,Human Resources Documents,4
+doc_0392.txt,Academic Documents,3
+doc_0492.txt,Human Resources Documents,4
+doc_0020.txt,Official Correspondence,0
+doc_0420.txt,Human Resources Documents,4
+doc_0005.txt,Official Correspondence,0
+doc_0411.txt,Human Resources Documents,4
+doc_0111.txt,Administrative Requests,1
+doc_0402.txt,Human Resources Documents,4
+doc_0468.txt,Human Resources Documents,4
+doc_0086.txt,Official Correspondence,0
+doc_0137.txt,Administrative Requests,1
+doc_0390.txt,Academic Documents,3
+doc_0594.txt,Financial Documents,5
+doc_0234.txt,Meeting Minutes,2
+doc_0237.txt,Meeting Minutes,2
+doc_0499.txt,Human Resources Documents,4
+doc_0220.txt,Meeting Minutes,2
+doc_0012.txt,Official Correspondence,0
+doc_0084.txt,Official Correspondence,0
+doc_0063.txt,Official Correspondence,0
+doc_0575.txt,Financial Documents,5
+doc_0280.txt,Meeting Minutes,2
+doc_0501.txt,Financial Documents,5
+doc_0462.txt,Human Resources Documents,4
+doc_0399.txt,Academic Documents,3
+doc_0025.txt,Official Correspondence,0
+doc_0092.txt,Official Correspondence,0
+doc_0239.txt,Meeting Minutes,2
+doc_0543.txt,Financial Documents,5
+doc_0155.txt,Administrative Requests,1
+doc_0408.txt,Human Resources Documents,4
+doc_0466.txt,Human Resources Documents,4
+doc_0400.txt,Academic Documents,3
+doc_0161.txt,Administrative Requests,1
+doc_0563.txt,Financial Documents,5
+doc_0151.txt,Administrative Requests,1
+doc_0419.txt,Human Resources Documents,4
+doc_0206.txt,Meeting Minutes,2
+doc_0307.txt,Academic Documents,3
+doc_0451.txt,Human Resources Documents,4
+doc_0427.txt,Human Resources Documents,4
+doc_0196.txt,Administrative Requests,1
+doc_0478.txt,Human Resources Documents,4
+doc_0079.txt,Official Correspondence,0
+doc_0520.txt,Financial Documents,5
+doc_0056.txt,Official Correspondence,0
+doc_0530.txt,Financial Documents,5
+doc_0100.txt,Official Correspondence,0
+doc_0247.txt,Meeting Minutes,2
+doc_0403.txt,Human Resources Documents,4
+doc_0409.txt,Human Resources Documents,4
+doc_0215.txt,Meeting Minutes,2
+doc_0168.txt,Administrative Requests,1
+doc_0275.txt,Meeting Minutes,2
+doc_0540.txt,Financial Documents,5
+doc_0331.txt,Academic Documents,3
+doc_0404.txt,Human Resources Documents,4
+doc_0094.txt,Official Correspondence,0
+doc_0126.txt,Administrative Requests,1
+doc_0366.txt,Academic Documents,3
+doc_0145.txt,Administrative Requests,1
+doc_0124.txt,Administrative Requests,1
+doc_0452.txt,Human Resources Documents,4
+doc_0033.txt,Official Correspondence,0
+doc_0011.txt,Official Correspondence,0
+doc_0505.txt,Financial Documents,5
+doc_0159.txt,Administrative Requests,1
+doc_0548.txt,Financial Documents,5
+doc_0439.txt,Human Resources Documents,4
+doc_0516.txt,Financial Documents,5
+doc_0437.txt,Human Resources Documents,4
+doc_0440.txt,Human Resources Documents,4
+doc_0531.txt,Financial Documents,5
+doc_0597.txt,Financial Documents,5
+doc_0557.txt,Financial Documents,5
+doc_0343.txt,Academic Documents,3
+doc_0445.txt,Human Resources Documents,4
+doc_0510.txt,Financial Documents,5
+doc_0394.txt,Academic Documents,3
+doc_0197.txt,Administrative Requests,1
+doc_0249.txt,Meeting Minutes,2
+doc_0121.txt,Administrative Requests,1
+doc_0456.txt,Human Resources Documents,4
+doc_0376.txt,Academic Documents,3
+doc_0225.txt,Meeting Minutes,2
+doc_0113.txt,Administrative Requests,1
+doc_0246.txt,Meeting Minutes,2
+doc_0083.txt,Official Correspondence,0
+doc_0139.txt,Administrative Requests,1
+doc_0341.txt,Academic Documents,3
+doc_0482.txt,Human Resources Documents,4
+doc_0555.txt,Financial Documents,5
+doc_0528.txt,Financial Documents,5
+doc_0231.txt,Meeting Minutes,2
+doc_0115.txt,Administrative Requests,1
+doc_0156.txt,Administrative Requests,1
+doc_0179.txt,Administrative Requests,1
+doc_0591.txt,Financial Documents,5
+doc_0554.txt,Financial Documents,5
+doc_0560.txt,Financial Documents,5
+doc_0272.txt,Meeting Minutes,2
+doc_0243.txt,Meeting Minutes,2
+doc_0504.txt,Financial Documents,5
+doc_0219.txt,Meeting Minutes,2
+doc_0091.txt,Official Correspondence,0
+doc_0144.txt,Administrative Requests,1
+doc_0146.txt,Administrative Requests,1
+doc_0073.txt,Official Correspondence,0
+doc_0414.txt,Human Resources Documents,4
+doc_0367.txt,Academic Documents,3
+doc_0578.txt,Financial Documents,5
+doc_0105.txt,Administrative Requests,1
+doc_0149.txt,Administrative Requests,1
+doc_0269.txt,Meeting Minutes,2
+doc_0235.txt,Meeting Minutes,2
+doc_0429.txt,Human Resources Documents,4
+doc_0032.txt,Official Correspondence,0
+doc_0473.txt,Human Resources Documents,4
+doc_0517.txt,Financial Documents,5
+doc_0222.txt,Meeting Minutes,2
+doc_0371.txt,Academic Documents,3
+doc_0587.txt,Financial Documents,5
+doc_0026.txt,Official Correspondence,0
+doc_0224.txt,Meeting Minutes,2
+doc_0348.txt,Academic Documents,3
+doc_0593.txt,Financial Documents,5
+doc_0251.txt,Meeting Minutes,2
+doc_0125.txt,Administrative Requests,1
+doc_0433.txt,Human Resources Documents,4
+doc_0181.txt,Administrative Requests,1
+doc_0200.txt,Administrative Requests,1
+doc_0361.txt,Academic Documents,3
+doc_0075.txt,Official Correspondence,0
+doc_0522.txt,Financial Documents,5
+doc_0104.txt,Administrative Requests,1
+doc_0340.txt,Academic Documents,3
+doc_0228.txt,Meeting Minutes,2
+doc_0529.txt,Financial Documents,5
+doc_0441.txt,Human Resources Documents,4
+doc_0266.txt,Meeting Minutes,2
+doc_0338.txt,Academic Documents,3
+doc_0194.txt,Administrative Requests,1
+doc_0483.txt,Human Resources Documents,4
+doc_0167.txt,Administrative Requests,1
+doc_0189.txt,Administrative Requests,1
+doc_0410.txt,Human Resources Documents,4
+doc_0406.txt,Human Resources Documents,4
+doc_0076.txt,Official Correspondence,0
+doc_0074.txt,Official Correspondence,0
+doc_0229.txt,Meeting Minutes,2
+doc_0106.txt,Administrative Requests,1
+doc_0175.txt,Administrative Requests,1
+doc_0589.txt,Financial Documents,5
+doc_0212.txt,Meeting Minutes,2
+doc_0573.txt,Financial Documents,5
+doc_0357.txt,Academic Documents,3
+doc_0551.txt,Financial Documents,5
+doc_0368.txt,Academic Documents,3
+doc_0108.txt,Administrative Requests,1
+doc_0334.txt,Academic Documents,3
+doc_0002.txt,Official Correspondence,0
+doc_0295.txt,Meeting Minutes,2
+doc_0058.txt,Official Correspondence,0
+doc_0142.txt,Administrative Requests,1
+doc_0454.txt,Human Resources Documents,4
+doc_0592.txt,Financial Documents,5
+doc_0203.txt,Meeting Minutes,2
+doc_0351.txt,Academic Documents,3
+doc_0037.txt,Official Correspondence,0
+doc_0375.txt,Academic Documents,3
+doc_0535.txt,Financial Documents,5
+doc_0576.txt,Financial Documents,5
+doc_0388.txt,Academic Documents,3
+doc_0119.txt,Administrative Requests,1
+doc_0502.txt,Financial Documents,5
+doc_0365.txt,Academic Documents,3
+doc_0068.txt,Official Correspondence,0
+doc_0412.txt,Human Resources Documents,4
+doc_0344.txt,Academic Documents,3
+doc_0062.txt,Official Correspondence,0
+doc_0298.txt,Meeting Minutes,2
+doc_0329.txt,Academic Documents,3
+doc_0581.txt,Financial Documents,5
+doc_0438.txt,Human Resources Documents,4
+doc_0066.txt,Official Correspondence,0
+doc_0354.txt,Academic Documents,3
+doc_0130.txt,Administrative Requests,1
+doc_0383.txt,Academic Documents,3
+doc_0598.txt,Financial Documents,5
+doc_0536.txt,Financial Documents,5
+doc_0418.txt,Human Resources Documents,4
+doc_0059.txt,Official Correspondence,0
+doc_0001.txt,Official Correspondence,0
+doc_0255.txt,Meeting Minutes,2
+doc_0310.txt,Academic Documents,3
+doc_0332.txt,Academic Documents,3
+doc_0131.txt,Administrative Requests,1
+doc_0498.txt,Human Resources Documents,4
+doc_0362.txt,Academic Documents,3
+doc_0064.txt,Official Correspondence,0
+doc_0538.txt,Financial Documents,5
+doc_0128.txt,Administrative Requests,1
+doc_0494.txt,Human Resources Documents,4
+doc_0148.txt,Administrative Requests,1
+doc_0297.txt,Meeting Minutes,2
+doc_0211.txt,Meeting Minutes,2
+doc_0472.txt,Human Resources Documents,4
+doc_0503.txt,Financial Documents,5
+doc_0070.txt,Official Correspondence,0
+doc_0177.txt,Administrative Requests,1
+doc_0150.txt,Administrative Requests,1
+doc_0524.txt,Financial Documents,5
+doc_0568.txt,Financial Documents,5
+doc_0199.txt,Administrative Requests,1
+doc_0523.txt,Financial Documents,5
+doc_0314.txt,Academic Documents,3
+doc_0109.txt,Administrative Requests,1
+doc_0221.txt,Meeting Minutes,2
+doc_0031.txt,Official Correspondence,0
+doc_0122.txt,Administrative Requests,1
+doc_0281.txt,Meeting Minutes,2
+doc_0253.txt,Meeting Minutes,2
+doc_0097.txt,Official Correspondence,0
+doc_0432.txt,Human Resources Documents,4
+doc_0398.txt,Academic Documents,3
+doc_0453.txt,Human Resources Documents,4
+doc_0588.txt,Financial Documents,5
+doc_0296.txt,Meeting Minutes,2
+doc_0565.txt,Financial Documents,5
+doc_0268.txt,Meeting Minutes,2
+doc_0544.txt,Financial Documents,5
+doc_0564.txt,Financial Documents,5
+doc_0209.txt,Meeting Minutes,2
+doc_0561.txt,Financial Documents,5
+doc_0261.txt,Meeting Minutes,2
+doc_0350.txt,Academic Documents,3
+doc_0600.txt,Financial Documents,5
+doc_0421.txt,Human Resources Documents,4
+doc_0585.txt,Financial Documents,5
+doc_0539.txt,Financial Documents,5
+doc_0065.txt,Official Correspondence,0
+doc_0363.txt,Academic Documents,3
+doc_0374.txt,Academic Documents,3
+doc_0112.txt,Administrative Requests,1
+doc_0480.txt,Human Resources Documents,4
+doc_0009.txt,Official Correspondence,0
+doc_0416.txt,Human Resources Documents,4
+doc_0572.txt,Financial Documents,5
+doc_0054.txt,Official Correspondence,0
+doc_0444.txt,Human Resources Documents,4
+doc_0359.txt,Academic Documents,3
+doc_0533.txt,Financial Documents,5
+doc_0333.txt,Academic Documents,3
+doc_0095.txt,Official Correspondence,0
+doc_0087.txt,Official Correspondence,0
+doc_0595.txt,Financial Documents,5
+doc_0042.txt,Official Correspondence,0
+doc_0521.txt,Financial Documents,5
+doc_0407.txt,Human Resources Documents,4
+doc_0506.txt,Financial Documents,5
+doc_0545.txt,Financial Documents,5
+doc_0303.txt,Academic Documents,3
+doc_0513.txt,Financial Documents,5
+doc_0136.txt,Administrative Requests,1
+doc_0487.txt,Human Resources Documents,4
+doc_0278.txt,Meeting Minutes,2
+doc_0208.txt,Meeting Minutes,2
+doc_0185.txt,Administrative Requests,1
+doc_0415.txt,Human Resources Documents,4
+doc_0241.txt,Meeting Minutes,2
+doc_0022.txt,Official Correspondence,0
+doc_0245.txt,Meeting Minutes,2
+doc_0457.txt,Human Resources Documents,4
+doc_0055.txt,Official Correspondence,0
+doc_0003.txt,Official Correspondence,0
+doc_0302.txt,Academic Documents,3
+doc_0484.txt,Human Resources Documents,4
+doc_0486.txt,Human Resources Documents,4
+doc_0049.txt,Official Correspondence,0
+doc_0036.txt,Official Correspondence,0
+doc_0071.txt,Official Correspondence,0
+doc_0567.txt,Financial Documents,5
+doc_0380.txt,Academic Documents,3
+doc_0569.txt,Financial Documents,5
+doc_0171.txt,Administrative Requests,1
+doc_0509.txt,Financial Documents,5
+doc_0048.txt,Official Correspondence,0
+doc_0216.txt,Meeting Minutes,2
+doc_0450.txt,Human Resources Documents,4
+doc_0471.txt,Human Resources Documents,4
+doc_0160.txt,Administrative Requests,1
+doc_0021.txt,Official Correspondence,0
+doc_0477.txt,Human Resources Documents,4
+doc_0386.txt,Academic Documents,3
+doc_0207.txt,Meeting Minutes,2
+doc_0459.txt,Human Resources Documents,4
+doc_0052.txt,Official Correspondence,0
+doc_0153.txt,Administrative Requests,1
+doc_0337.txt,Academic Documents,3
+doc_0283.txt,Meeting Minutes,2
+doc_0465.txt,Human Resources Documents,4
+doc_0305.txt,Academic Documents,3
+doc_0082.txt,Official Correspondence,0
+doc_0319.txt,Academic Documents,3
+doc_0284.txt,Meeting Minutes,2
+doc_0051.txt,Official Correspondence,0
+doc_0238.txt,Meeting Minutes,2
+doc_0081.txt,Official Correspondence,0
+doc_0596.txt,Financial Documents,5
+doc_0188.txt,Administrative Requests,1
+doc_0127.txt,Administrative Requests,1
+doc_0326.txt,Academic Documents,3
+doc_0342.txt,Academic Documents,3
+doc_0271.txt,Meeting Minutes,2
+doc_0098.txt,Official Correspondence,0
+doc_0117.txt,Administrative Requests,1
+doc_0372.txt,Academic Documents,3
+doc_0103.txt,Administrative Requests,1
+doc_0549.txt,Financial Documents,5
+doc_0096.txt,Official Correspondence,0
+doc_0190.txt,Administrative Requests,1
+doc_0336.txt,Academic Documents,3
+doc_0292.txt,Meeting Minutes,2
+doc_0027.txt,Official Correspondence,0
+doc_0024.txt,Official Correspondence,0
+doc_0417.txt,Human Resources Documents,4
+doc_0556.txt,Financial Documents,5
+doc_0316.txt,Academic Documents,3
+doc_0511.txt,Financial Documents,5
+doc_0542.txt,Financial Documents,5
+doc_0373.txt,Academic Documents,3
+doc_0077.txt,Official Correspondence,0
+doc_0422.txt,Human Resources Documents,4
+doc_0562.txt,Financial Documents,5
+doc_0288.txt,Meeting Minutes,2
+doc_0157.txt,Administrative Requests,1
+doc_0389.txt,Academic Documents,3
+doc_0265.txt,Meeting Minutes,2
+doc_0141.txt,Administrative Requests,1
+doc_0308.txt,Academic Documents,3
+doc_0057.txt,Official Correspondence,0
+doc_0110.txt,Administrative Requests,1
+doc_0040.txt,Official Correspondence,0
+doc_0301.txt,Academic Documents,3
+doc_0436.txt,Human Resources Documents,4
+doc_0550.txt,Financial Documents,5
+doc_0320.txt,Academic Documents,3
+doc_0252.txt,Meeting Minutes,2
+doc_0325.txt,Academic Documents,3
+doc_0034.txt,Official Correspondence,0
+doc_0123.txt,Administrative Requests,1
+doc_0349.txt,Academic Documents,3
+doc_0590.txt,Financial Documents,5
+doc_0485.txt,Human Resources Documents,4
+doc_0140.txt,Administrative Requests,1
+doc_0120.txt,Administrative Requests,1
+doc_0534.txt,Financial Documents,5
+doc_0099.txt,Official Correspondence,0
+doc_0138.txt,Administrative Requests,1
+doc_0088.txt,Official Correspondence,0
+doc_0475.txt,Human Resources Documents,4
+doc_0323.txt,Academic Documents,3
+doc_0008.txt,Official Correspondence,0
+doc_0426.txt,Human Resources Documents,4
+doc_0347.txt,Academic Documents,3
+doc_0382.txt,Academic Documents,3
+doc_0018.txt,Official Correspondence,0
+doc_0364.txt,Academic Documents,3
+doc_0004.txt,Official Correspondence,0
+doc_0193.txt,Administrative Requests,1
+doc_0464.txt,Human Resources Documents,4
+doc_0038.txt,Official Correspondence,0
+doc_0043.txt,Official Correspondence,0
+doc_0204.txt,Meeting Minutes,2
+doc_0378.txt,Academic Documents,3
+doc_0330.txt,Academic Documents,3
+doc_0397.txt,Academic Documents,3
+doc_0469.txt,Human Resources Documents,4
+doc_0571.txt,Financial Documents,5
+doc_0507.txt,Financial Documents,5
+doc_0233.txt,Meeting Minutes,2
+doc_0069.txt,Official Correspondence,0
+doc_0496.txt,Human Resources Documents,4
+doc_0195.txt,Administrative Requests,1
+doc_0172.txt,Administrative Requests,1
+doc_0218.txt,Meeting Minutes,2
+doc_0413.txt,Human Resources Documents,4
+doc_0525.txt,Financial Documents,5
+doc_0107.txt,Administrative Requests,1
+doc_0443.txt,Human Resources Documents,4

@@ -1,0 +1,36 @@
+INVOICE
+SafeNet IT Systems
+VAT Registration No: 769592915
+
+Invoice No: FIN-339/2024
+Invoice Date: 11 April 2023
+Due Date: 2024-02-17
+
+BILL TO:
+College of Arts and Humanities
+Al-Rashid University
+Abha
+
+ITEMS/SERVICES:
+────────────────────────────────────────────────────────────
+Description                         Qty    Unit Price   Total
+────────────────────────────────────────────────────────────
+Textbooks (bulk)                    19     $1,991       $37,829
+Textbooks (bulk)                    16     $4,664       $74,624
+Research Software License           1      $2,617       $2,617
+Laptop Computers                    13     $1,265       $16,445
+────────────────────────────────────────────────────────────
+                                              Subtotal:  $131,515.00
+                                              VAT (15%): $19,727.25
+                                              TOTAL:     $151,242.25
+────────────────────────────────────────────────────────────
+
+Payment Terms: Net 34 days
+Bank: Riyad Bank
+Account No: 5582409890
+
+This invoice has been issued for goods/services delivered to Al-Rashid University.
+Please quote invoice number FIN-339/2024 in all payment correspondence.
+
+Authorized by: Abdullah Al-Dosari
+Date: 11 April 2023

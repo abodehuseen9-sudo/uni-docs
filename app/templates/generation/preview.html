@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block title %}Preview: {{ doc.title }} — UniDocs{% endblock %}
+
+{% block breadcrumb %}
+<span class="breadcrumb-item"><a href="{{ url_for('dashboard.index') }}">Dashboard</a></span>
+<span class="breadcrumb-item"><a href="{{ url_for('generation.index') }}">Generation</a></span>
+<span class="breadcrumb-item active">Preview</span>
+{% endblock %}
+
+{% block content %}
+<div class="preview-container">
+  <!-- Top Action Bar -->
+  <div class="card p-3 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <a href="{{ url_for('generation.list_documents') }}" class="btn btn-xs btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            <span data-en="Back to Generated Documents" data-ar="العودة للوثائق المولدة">Back to Generated Documents</span>
+          </a>
+          {% if doc.status == 'Approved' %}
+            <span class="badge badge-success" data-en="Approved &amp; Certified" data-ar="معتمد وموثق">
+              <i class="bi bi-check-circle-fill me-1"></i>Approved &amp; Certified
+            </span>
+          {% else %}
+            <span class="badge badge-warning" data-en="Draft Version" data-ar="نسخة مسودة">
+              <i class="bi bi-pencil-fill me-1"></i>Draft Version
+            </span>
+          {% endif %}
+        </div>
+        <h3 class="page-title mb-0">{{ doc.title }}</h3>
+        <small class="text-muted">
+          {{ template_cfg.name }} &bull; Created {{ doc.created_at.strftime('%B %d, %Y at %H:%M') }} by {{ doc.creator.username }}
+        </small>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="d-flex flex-wrap gap-2">
+        {% if doc.status == 'Draft' %}
+        <form method="POST" action="{{ url_for('generation.approve', doc_id=doc.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-check2-circle me-1"></i>
+            <span data-en="Approve Document" data-ar="اعتماد الوثيقة">Approve Document</span>
+          </button>
+        </form>
+        {% endif %}
+
+        <!-- Export PDF -->
+        <a href="{{ url_for('generation.export_pdf', doc_id=doc.id) }}" class="btn btn-danger">
+          <i class="bi bi-file-earmark-pdf-fill me-1"></i>
+          <span data-en="Export PDF" data-ar="تصدير PDF">Export PDF</span>
+        </a>
+
+        <!-- Export Word -->
+        <a href="{{ url_for('generation.export_word', doc_id=doc.id) }}" class="btn btn-primary">
+          <i class="bi bi-file-earmark-word-fill me-1"></i>
+          <span data-en="Export Word" data-ar="تصدير Word">Export Word</span>
+        </a>
+
+        <!-- Print -->
+        <button type="button" class="btn btn-outline-secondary" onclick="window.print()">
+          <i class="bi bi-printer-fill me-1"></i>
+          <span data-en="Print" data-ar="طباعة">Print</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- A4 Paper Centered Layout -->
+  <div class="d-flex justify-content-center mb-5">
+    <div class="a4-sheet" style="width: 100%; max-width: 800px; background: #ffffff; color: #0f172a; min-height: 1050px; padding: 48px 56px; box-shadow: 0 10px 40px rgba(0,0,0,0.12); border: 1px solid #e2e8f0; border-radius: 4px; font-size: 13.5px; line-height: 1.6; font-family: 'Inter', system-ui, sans-serif;">
+      
+      <!-- Institutional Header -->
+      <div class="text-center pb-3 border-bottom border-primary border-2 mb-4">
+        <div style="font-size: 14px; font-weight: 700; color: #1e293b; letter-spacing: 0.05em;">UNIVERSITY OF ADMINISTRATIVE SCIENCES &amp; TECHNOLOGY</div>
+        <div style="font-size: 10px; color: #64748b;">Computer Engineering - Al-Nahrain University</div>
+        <div style="font-size: 9.5px; color: #64748b; font-family: 'IBM Plex Sans Arabic', sans-serif;">جامعة العلوم الإدارية والتقنية &bull; نظام المراسلات والوثائق الرسمية المعتمدة</div>
+      </div>
+
+      {% if doc.template_type == 'official_letter' %}
+        <!-- Official Letter Layout -->
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 16px; border-radius: 4px; margin-bottom: 20px; font-size: 11.5px;">
+          <div class="row g-2">
+            <div class="col-6"><strong>Reference Number:</strong> {{ content.get('reference_number', '—') }}</div>
+            <div class="col-6"><strong>Date of Issuance:</strong> {{ content.get('date', '—') }}</div>
+            <div class="col-6"><strong>Department:</strong> {{ content.get('from_dept', '—') }}</div>
+            <div class="col-6"><strong>Classification:</strong> Official University Record</div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div class="text-muted" style="font-size: 11px; font-weight: 700;">TO:</div>
+          <div style="font-size: 14px; font-weight: 700;">{{ content.get('recipient_name', '—') }}</div>
+          <div style="color: #475569;">{{ content.get('recipient_title', '—') }}</div>
+          <div style="color: #64748b;">{{ content.get('recipient_dept', '—') }}</div>
+        </div>
+
+        <div class="mb-4 pb-2 border-bottom" style="font-size: 14px; font-weight: 700; color: #312e81;">
+          SUBJECT: {{ content.get('subject', 'Official Administrative Directive')|upper }}
+        </div>
+
+        <div style="white-space: pre-wrap; margin-bottom: 50px; min-height: 250px; color: #334155;">
+          {{ content.get('body', '') }}
+        </div>
+
+        <div class="row pt-4 border-top mt-5" style="font-size: 11.5px;">
+          <div class="col-6">
+            <strong>Prepared &amp; Certified By:</strong><br/>
+            <span style="font-weight: 600;">{{ content.get('from_name', '—') }}</span><br/>
+            <span style="color: #64748b;">{{ content.get('from_title', '—') }}</span><br/>
+            <div class="mt-4 text-muted">Signature: _________________________</div>
+          </div>
+          <div class="col-6">
+            <strong>Institutional Certification:</strong><br/>
+            <span>Office of the University President</span><br/>
+            <span style="color: #64748b;">General Secretariat &bull; Digital Stamp</span><br/>
+            <div class="mt-4 text-muted">Official Seal: _______________________</div>
+          </div>
+        </div>
+
+      {% elif doc.template_type == 'admin_request' %}
+        <!-- Administrative Request Layout -->
+        <div class="mb-3">
+          <span class="badge bg-warning text-dark px-2 py-1 mb-1">Administrative Request Form</span>
+          <div style="font-size: 15px; font-weight: 700; color: #312e81;">{{ content.get('title', 'Administrative Request') }}</div>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px 16px; border-radius: 4px; margin-bottom: 24px; font-size: 11.5px;">
+          <div class="row g-2">
+            <div class="col-6"><strong>Applicant Name:</strong> {{ content.get('requester_name', '—') }}</div>
+            <div class="col-6"><strong>Staff / Student ID:</strong> {{ content.get('requester_id', '—') }}</div>
+            <div class="col-6"><strong>Department / Unit:</strong> {{ content.get('requester_dept', '—') }}</div>
+            <div class="col-6"><strong>Category:</strong> <span class="fw-bold">{{ content.get('request_type', '—') }}</span></div>
+            <div class="col-6"><strong>Filing Date:</strong> {{ content.get('date', '—') }}</div>
+            <div class="col-6"><strong>Workflow Route:</strong> Direct Departmental Review</div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div style="font-weight: 700; color: #4338ca; font-size: 13px; margin-bottom: 8px;">1. Detailed Specifications &amp; Justification:</div>
+          <div style="white-space: pre-wrap; color: #334155; min-height: 220px; line-height: 1.7;">
+            {{ content.get('details', '') }}
+          </div>
+        </div>
+
+        <div class="p-3 border rounded bg-light mt-5" style="font-size: 11.5px;">
+          <div style="font-weight: 700; color: #4338ca; margin-bottom: 6px;">2. Departmental Recommendation &amp; Approval:</div>
+          <div class="mb-3">[  ] <strong>APPROVED / RECOMMENDED</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [  ] <strong>REJECTED / RETURNED</strong></div>
+          <div><strong>Designated Supervisor:</strong> {{ content.get('supervisor_name', 'Department Head') }}</div>
+          <div class="mt-4">Supervisor Signature: __________________________ &nbsp;&nbsp;&nbsp;&nbsp; Date: _____________</div>
+        </div>
+
+      {% elif doc.template_type == 'meeting_minutes' %}
+        <!-- Meeting Minutes Layout -->
+        <div class="mb-3">
+          <div style="font-size: 16px; font-weight: 700; color: #312e81;">{{ content.get('meeting_title', doc.title)|upper }}</div>
+          <div style="color: #64748b; font-size: 13px;">{{ content.get('committee_name', 'University Committee') }}</div>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 16px; border-radius: 4px; margin-bottom: 20px; font-size: 11.5px;">
+          <div class="row g-2">
+            <div class="col-6"><strong>Meeting Date:</strong> {{ content.get('meeting_date', '—') }}</div>
+            <div class="col-6"><strong>Meeting Location:</strong> {{ content.get('location', '—') }}</div>
+            <div class="col-6"><strong>Status:</strong> Ratified Administrative Minutes</div>
+            <div class="col-6"><strong>Record ID:</strong> MIN-{{ doc.id }}</div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div style="font-weight: 700; color: #4338ca; font-size: 13px; margin-bottom: 4px;">1. Attendance Record:</div>
+          <div style="white-space: pre-wrap; color: #334155; font-size: 12.5px;">
+            {{ content.get('attendees', '—') }}
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div style="font-weight: 700; color: #4338ca; font-size: 13px; margin-bottom: 4px;">2. Agenda Items Discussed:</div>
+          <div style="white-space: pre-wrap; color: #334155; font-size: 12.5px;">
+            {{ content.get('agenda_items', '—') }}
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div style="font-weight: 700; color: #4338ca; font-size: 13px; margin-bottom: 4px;">3. Key Resolutions &amp; Decided Actions:</div>
+          <div style="white-space: pre-wrap; color: #334155; font-size: 12.5px;">
+            {{ content.get('decisions', '—') }}
+          </div>
+        </div>
+
+        <div class="mb-4 text-muted" style="font-size: 12px;">
+          <strong>Next Scheduled Session:</strong> {{ content.get('next_meeting_date', 'To be announced') }}
+        </div>
+
+        <div class="row pt-4 border-top mt-5" style="font-size: 11.5px;">
+          <div class="col-6">
+            <strong>Minutes Recorded By:</strong><br/>
+            <span style="font-weight: 600;">{{ content.get('secretary_name', '—') }}</span><br/>
+            <span style="color: #64748b;">Committee Secretary</span><br/>
+            <div class="mt-3 text-muted">Signature: ____________________</div>
+          </div>
+          <div class="col-6">
+            <strong>Ratified &amp; Approved By:</strong><br/>
+            <span style="font-weight: 600;">{{ content.get('chairman_name', '—') }}</span><br/>
+            <span style="color: #64748b;">Committee Chairman</span><br/>
+            <div class="mt-3 text-muted">Signature: ____________________</div>
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Running footer -->
+      <div class="text-center pt-4 border-top mt-5" style="font-size: 9.5px; color: #94a3b8;">
+        UniDocs Institutional Automation System &bull; Certified Document Archive Record &bull; Document #{{ doc.id }}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

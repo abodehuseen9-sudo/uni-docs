@@ -1,0 +1,31 @@
+SENIOR DESIGN CAPSTONE PROJECT PROPOSAL
+Al-Rashid University
+Faculty of Engineering & Information Technology
+Department: Department of Biology
+
+Document Ref: ACD-512/2024
+Submission Date: 1 September 2024
+
+Student Investigator: Fatima Al-Khalidi (ID: U715354)
+Academic Degree: Bachelor of Arts
+Academic Advisor: Prof. Zaid Al-Khalidi
+
+Project Title:
+Intelligent Document Extraction and Natural Language Processing for University Administration
+
+Abstract:
+This academic capstone proposal establishes the technical and experimental objectives for 
+the senior engineering design project. Under academic supervision, the candidate will design 
+an end-to-end software platform incorporating document intelligence, optical character recognition, 
+and machine learning classification algorithms.
+
+Evaluation & Academic Grading Criteria:
+- Problem definition and technical feasibility: 25%
+- Software design, database architecture, and implementation: 35%
+- Experimental evaluation, precision-recall analysis, and validation: 20%
+- Final project documentation, presentation, and academic defense: 20%
+
+Certified by Academic Examination Committee:
+Faculty Advisor: Prof. Zaid Al-Khalidi
+Department Chair: Bilal Al-Mansouri
+Date: 1 September 2024

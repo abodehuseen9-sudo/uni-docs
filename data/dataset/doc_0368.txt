@@ -1,0 +1,29 @@
+MASTER THESIS / DISSERTATION PROPOSAL OUTLINE
+Al-Rashid University
+School of Graduate Studies
+Department: Faculty of Pharmacy
+
+Document ID: ACD-356/2023
+Date: 2 February 2024
+
+Candidate: Huda Al-Khalidi (Student ID: U502740)
+Degree Track: Master of Science
+Principal Supervisor: Dr. Dina Al-Anazi
+
+Thesis Topic:
+Machine Learning Approaches for University Administrative Document Automation and Classification.
+
+Research Hypotheses & Academic Framework:
+The thesis investigates comparative classification performance between Naive Bayes, Linear Support 
+Vector Classifiers, and contextual embeddings across academic and administrative document corpora. 
+The study addresses class imbalance, multilingual Arabic-English OCR pipelines, and real-time processing.
+
+Defense Timeline & Academic Milestones:
+- Comprehensive Examination: Passed
+- Research Proposal Defense: Approved by Academic Committee
+- Final Dissertation Submission and Oral Defense: Scheduled for First Semester 2024/2025
+
+Approved:
+Graduate Studies Committee: ___________________________
+Research Supervisor: Dr. Dina Al-Anazi
+Date: 2 February 2024

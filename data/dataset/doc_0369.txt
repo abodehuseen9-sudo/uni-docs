@@ -1,0 +1,29 @@
+MASTER THESIS / DISSERTATION PROPOSAL OUTLINE
+Al-Rashid University
+School of Graduate Studies
+Department: Department of Mathematics
+
+Document ID: ACD-784/2023
+Date: 1 October 2023
+
+Candidate: Faris Al-Subaie (Student ID: U928379)
+Degree Track: Doctor of Philosophy
+Principal Supervisor: Dr. Ruba Al-Mansouri
+
+Thesis Topic:
+Machine Learning Approaches for University Administrative Document Automation and Classification.
+
+Research Hypotheses & Academic Framework:
+The thesis investigates comparative classification performance between Naive Bayes, Linear Support 
+Vector Classifiers, and contextual embeddings across academic and administrative document corpora. 
+The study addresses class imbalance, multilingual Arabic-English OCR pipelines, and real-time processing.
+
+Defense Timeline & Academic Milestones:
+- Comprehensive Examination: Passed
+- Research Proposal Defense: Approved by Academic Committee
+- Final Dissertation Submission and Oral Defense: Scheduled for First Semester 2022/2023
+
+Approved:
+Graduate Studies Committee: ___________________________
+Research Supervisor: Dr. Ruba Al-Mansouri
+Date: 1 October 2023
